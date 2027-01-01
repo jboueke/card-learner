@@ -170,21 +170,22 @@ let fresh=false,from=null,dkAll=false; // from: the card and lesson a deck was o
 let ptOpen=false,cbAll=false,asof='',jump=false,last='',backY=null,tok=0;
 function card(c,d){const k0=ctx.q[ctx.p],det=k0!==c.k||!!trail.length,home=by[k0]||c,sid=sidOf(c,ctx.cat);let at=d.p.findIndex(p=>p[5]===sid);if(at<0)at=Math.max(0,d.p.findIndex(p=>p[5]===c.i));
 const P=d.p[at]||['','','','','',sid,0,0,[null,null,null,null],c.bk,''],E=P[8],S=AS.find(s=>s[0]===P[0]),sn0=S?.[1]||P[0],y=e(P[2].slice(0,4)),cb=d.c||[],dk=(d.d||[]).map(i=>DK[i]),ch=d.p.filter(p=>p[8][0]!=null&&p[2]<=day()).sort((a,b)=>a[8][0]-b[8][0])[0];
+const krx=cardRx(d.w||[]),mask=c.f.flatMap(f=>[f[0],f[0].split(',')[0]]),kt=s=>terms(s,{rx:krx,mask});
 const leg=FM.filter((f,i)=>c.l>>i&1),ban=FM.filter((f,i)=>c.b>>i&1),en=encodeURIComponent;
 v.innerHTML=`<div class="mat"><div class="w"><div class="top">${trail.length?`<button class="main" data-back>Back to ${e(trail.at(-1).n)}</button>`:`<button data-go="${ctx.cat==='find'||deckOf(ctx.cat)?ctx.cat:'cat-'+ctx.cat}">${e(cname(ctx.cat))}, ${N(ctx.p+1)} of ${N(ctx.q.length)}</button>`}${det?trail.length?'':`<button class="main" data-go="card-${home.k}">Back to ${e(home.n)}</button>`:`<div class="seg" role="group" aria-label="Order"><button id="o0" aria-pressed="${!ctx.rnd}">In order</button><button id="o1" aria-pressed="${ctx.rnd}">Shuffle</button></div>`}</div>
 <div class="stage"><button class="arrow" id="pv" aria-label="Previous card" ${ctx.p?'':'disabled'}>${I.l}</button><div class="pic">${im(P[5],c.n,{id:'im',now:1,label:1,size:'display'})}${P[9]?'<button id="fl" style="width:100%;margin-top:10px">Turn over</button>':''}</div><button class="arrow" id="nx" aria-label="Next card" ${ctx.p<ctx.q.length-1?'':'disabled'}>${I.r}</button></div>
 ${P[0]?`<div style="text-align:center;padding-bottom:18px"><button id="pt" aria-expanded="${ptOpen}">Printing: ${e(sn0)}, ${y}</button></div>
 <div id="ps" ${ptOpen?'':'hidden'}>${d.p.length>1?`<div class="pr">${strip(d.p,at).map(([p,n,b])=>`<button data-pr="${n}" aria-pressed="${n===at}">${im(p[5],c.n)}<span>${b?`<span class="slab">${b}</span><br>`:''}${e(AS.find(s=>s[0]===p[0])?.[1]||p[0])}, ${p[2].slice(0,4)}<br>${eur(p[8][0]??p[8][1])||'No price'}</span></button>`).join('')}</div>`:''}<p style="text-align:center;padding-bottom:18px;font-size:14px">${d.p.length>1?`<button id="pa">Show all ${d.p.length} printings</button>`:'This is the only printing.'}</p></div>`:''}</div></div>
 <section class="w"><div class="txt"><div class="head"><h1>${e(c.n)}</h1><button id="hv" class="${fav[c.k]?'on':''}" aria-pressed="${!!fav[c.k]}" aria-label="Favorite" style="color:#d81e4f">${I.h}</button></div>
-${c.f.map(f=>`<div>${c.f.length>1?`<h3>${e(f[0])}</h3>`:''}<p><b>${e(f[2])}</b> ${mana(f[1])} ${e(f[4])}</p><p class="rules">${mana(f[3])}</p></div>`).join('')}
+${c.f.map(f=>`<div>${c.f.length>1?`<h3>${e(f[0])}</h3>`:''}<p><b>${e(f[2])}</b> ${mana(f[1])} ${e(f[4])}</p><p class="rules">${kt(f[3])}</p></div>`).join('')}
 ${d.w?.length?`<div class="row">${d.w.filter(i=>WI[i]).map(i=>`<button class="kw" data-word="${i}">${e(WI[i].n)}</button>`).join('')}</div>`:''}
 <div class="row">${c.gc?`<span class="tag gc">Game changer${{advantage:': resource advantage',fastmana:': fast mana',combo:': combo piece',tutor:': tutor'}[c.gc]||''}</span>`:''}${ROLE.map((r,i)=>c.ro>>i&1?`<span class="tag">${r}</span>`:'').join('')}${c.fl&2?'<span class="tag">Reserved List</span>':''}</div>
 ${P[0]?`<div class="price"><b>${eur(E[0])||(E[1]!=null?eur(E[1]):'No euro price')}</b><span>${[E[0]!=null&&E[1]!=null&&'Foil '+eur(E[1]),E[0]==null&&E[1]!=null&&'Foil only',(E[2]??E[3])!=null&&usd(E[2]??E[3])].filter(Boolean).join(', ')}</span>${ch&&ch!==P&&ch[8][0]<(E[0]??1e9)?`<span>Cheapest printing: ${eur(ch[8][0])} (${e(AS.find(s=>s[0]===ch[0])?.[1]||ch[0])}, ${ch[2].slice(0,4)})</span>`:''}<small>${e(sn0)}, as of ${when(asof)}</small></div>`:'<p>The details of this card could not be loaded. Check your connection and open the card again.</p>'}
 <p><small id="sn"></small></p>
-<h2 style="margin-top:26px">Combos</h2>${cb.length?cb.map((k,n)=>`<div class="combo" ${n>2&&!cbAll?'hidden':''}><div class="parts">${[...new Set(k[1])].map(o=>by[o]).map(x=>!x||x===c?'':`<button data-jump="${x.k}">${im(sidOf(x),x.n)}${e(x.n)}</button>`).join('')}</div>${k[2].length?`<p>Also needs: ${k[2].map(mana).join(', ')}</p>`:''}<p><b>Result:</b> ${k[3].map(mana).join(', ')}</p><details><summary>How it works</summary>${k[5]?`<p style="margin-bottom:8px">Setup: ${mana(k[5])}</p>`:''}<p>${mana(k[4])}</p></details></div>`).join('')+(cb.length>3&&!cbAll?`<button id="cm">Show ${cb.length-3} more</button>`:'')+`<p><a href="https://commanderspellbook.com/search/?q=${en(`card="${c.f[0][0]}"`)}">All combos on Commander Spellbook</a></p>`:'<p>No popular Commander combo with this card.</p>'}
+<h2 style="margin-top:26px">Combos</h2>${cb.length?cb.map((k,n)=>`<div class="combo" ${n>2&&!cbAll?'hidden':''}><div class="parts">${[...new Set(k[1])].map(o=>by[o]).map(x=>!x||x===c?'':`<button data-jump="${x.k}">${im(sidOf(x),x.n)}${e(x.n)}</button>`).join('')}</div>${k[2].length?`<p>Also needs: ${k[2].map(mana).join(', ')}</p>`:''}<p><b>Result:</b> ${k[3].map(mana).join(', ')}</p><details><summary>How it works</summary>${k[5]?`<p style="margin-bottom:8px">Setup: ${mana(k[5])}</p>`:''}<p>${kt(k[4])}</p></details></div>`).join('')+(cb.length>3&&!cbAll?`<button id="cm">Show ${cb.length-3} more</button>`:'')+`<p><a href="https://commanderspellbook.com/search/?q=${en(`card="${c.f[0][0]}"`)}">All combos on Commander Spellbook</a></p>`:'<p>No popular Commander combo with this card.</p>'}
 <h2 style="margin-top:26px">Decks</h2>${dk.length?`<p>In ${dk.length} official ${dk.length===1?'deck':'decks'}${dk.length>1?', most recent first':''}. Tap one to see its cards.</p><div>${dk.slice(0,dkAll?1e9:8).map(x=>`<button class="drow" data-deck="${x[0]}"><span><b>${e(x[1])}</b><small>${e(x[3])}, ${x[2].slice(0,4)}${x[4]?`, led by ${e(x[4])}`:''}</small></span>${I.r}</button>`).join('')}</div>${dk.length>8&&!dkAll?`<button id="dm">Show all ${dk.length} decks</button>`:''}`:'<p>Not in any official preconstructed deck.</p>'}${leg.includes('commander')?`<p><a href="https://edhrec.com/route/?cc=${en(c.fl&8?c.n:c.f[0][0])}">See Commander decks on EDHREC</a></p>`:''}
 <h2 style="margin-top:26px">Details</h2><p>Legal in: ${leg.map(cap).join(', ')||'none of the listed formats'}${ban.length?`. Banned in: ${ban.map(cap).join(', ')}`:''}</p><p>${c.r?`Commander popularity rank ${N(c.r)}. `:''}${P[0]?`${e(sn0)} #${e(P[1])}, ${RAR[P[3]]||''}${P[4]?', illustrated by '+e(P[4]):''}. <a href="https://scryfall.com/card/${en(P[0].toLowerCase())}/${en(P[1])}">Open on Scryfall</a>`:''}</p>
-${d.r.length?`<details><summary>Official rulings (${d.r.length})</summary><ul>${d.r.map(r=>`<li>${mana(r[1])}</li>`).join('')}</ul></details>`:''}</div></section>`;
+${d.r.length?`<details><summary>Official rulings (${d.r.length})</summary><ul>${d.r.map(r=>`<li>${kt(r[1])}</li>`).join('')}</ul></details>`:''}</div></section>`;
 const sn=()=>{const s=$('#sn');if(!s)return;s.innerHTML=seen[c.k]?'Seen. <a href="#" id="un">Mark as unseen</a>':'Counts as seen after two seconds.';const u=$('#un');if(u)u.onclick=ev=>{ev.preventDefault();delete seen[c.k];save('seen',seen);s.textContent='Marked as unseen.'}};sn();
 if(!seen[c.k])timer=setTimeout(()=>{seen[c.k]=Date.now();save('seen',seen);sn()},2000);
 $('#hv').onclick=()=>{fav[c.k]?delete fav[c.k]:fav[c.k]=Date.now();save('fav',fav);$('#hv').className=fav[c.k]?'on':'';$('#hv').setAttribute('aria-pressed',!!fav[c.k])};
@@ -228,7 +229,29 @@ addEventListener('scroll',dock,{passive:true});$('#dp').onclick=()=>step(-1);$('
 const WT={k:['Keywords','What they do, and how they work in a game'],s:['Magic slang','Words players use, and when they use them']};
 const defOf=w=>w.m||w.o;
 // text with [[Card name]] links and mana symbols
-const rich=s=>s.split(/\[\[(.+?)\]\]/).map((x,i)=>!(i%2)?mana(x):W.cards[x]?`<button class="ln" data-wcard="${W.cards[x]}">${e(x)}</button>`:e(x)).join('');
+const rich=(s,o={})=>{o={...o,used:new Set()};return s.split(/\[\[(.+?)\]\]/).map((x,i)=>!(i%2)?terms(x,o):W.cards[x]?`<button class="ln" data-wcard="${W.cards[x]}">${e(x)}</button>`:e(x)).join('')};
+// keywords and slang inside a text open a short explanation. Their forms come from the data ("with |reach" links reach only after "with", "|counter| target" counter only before "target").
+const termRx=l=>{const m=map();l.forEach(([f,id])=>{const p=f.split('|');if(p.length<2)p.unshift('');m[p.join('')]??=[id,p[0].length,p[1].length]});const k=Object.keys(m).sort((a,b)=>b.length-a.length);
+return[m,new RegExp(`(^|[^\\w+/{-])(${k.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')})(?![\\w}]|-\\w)`,'gi')]};
+const formsOf=l=>l.flatMap(w=>(w.l||[]).map(f=>[f,w.id]));
+let RXA=null,RXK=null;
+// self: the entry we are in, mask: names of the card we are on (not keywords), used: words already linked in this text
+const terms=(s,{self='',mask=[],rx=RXA??=termRx(formsOf([...W.k,...W.s])),used=new Set()}={})=>{if(!s)return'';
+const no=mask.flatMap(n=>{const o=[];for(let i=-1;n&&(i=s.indexOf(n,i+1))>=0;)o.push([i,i+n.length]);return o}),me=WI[self]?.n.toLowerCase();let out='',at=0,x;rx[1].lastIndex=0;
+while(x=rx[1].exec(s)){const[id,pre,len]=rx[0][x[2].toLowerCase()],a=x.index+x[1].length+pre,b=a+len;
+if(used.has(id)||WI[id].n.toLowerCase()===me||no.some(([i,j])=>a<j&&b>i))continue;
+used.add(id);out+=mana(s.slice(at,a))+`<button class="tm" data-term="${id}">${e(s.slice(a,b))}</button>`;at=b}return out+mana(s.slice(at))};
+// on a card: its own keywords and the forms of all others, no slang
+const cardRx=own=>termRx([...own.filter(i=>WI[i]).map(i=>[WI[i].n.toLowerCase(),i]),...(RXK??=formsOf(W.k))]);
+// the small window: under the word, or above it when there is no room
+const pop=$('#pop');let popOf=null;
+const popOff=f=>{if(pop.hidden)return;pop.hidden=true;popOf?.removeAttribute('aria-expanded');if(f)popOf?.focus({preventScroll:true});popOf=null};
+const popOn=b=>{if(popOf===b)return popOff();popOff();const w=WI[b.dataset.term];popOf=b;b.setAttribute('aria-expanded','true');
+pop.innerHTML=`<div class="head"><b>${e(w.n)}</b><button id="popx" aria-label="Close">×</button></div><small>${w.id[0]==='k'?'Keyword':'Slang'}</small><p>${wplain(defOf(w))}</p><button class="main" data-word="${w.id}">Full entry</button>`;pop.setAttribute('aria-label',w.n);pop.hidden=false;
+const R=b.getClientRects()[0],W0=document.documentElement.clientWidth,h=pop.offsetHeight,t=pop.offsetWidth;pop.style.left=Math.max(12,Math.min(R.left+R.width/2-t/2,W0-t-12))+'px';pop.style.top=(R.bottom+8+h<=innerHeight||R.top<h+8?Math.max(8,Math.min(R.bottom+8,innerHeight-h-8)):R.top-h-8)+'px';pop.focus({preventScroll:true})};
+addEventListener('scroll',()=>popOff(),{passive:true});addEventListener('resize',()=>popOff());
+document.addEventListener('pointerdown',x=>{if(!x.target.closest('#pop,.tm'))popOff()});
+document.addEventListener('keydown',x=>{if(x.key==='Escape')popOff(true)});
 const wplain=s=>mana(s.replace(/\[\[|\]\]/g,''));
 const wrow=(w,tag)=>`<button class="drow wr" data-word="${w.id}"><span><b>${e(w.n)}</b><small>${tag===1?(w.id[0]==='k'?'Keyword. ':'Slang. '):''}${wplain(defOf(w))}</small></span>${wfav[w.id]?`<i class="f" aria-label="favorite">${I.h}</i>`:''}${wseen[w.id]?`<i class="s" aria-label="seen">${I.k}</i>`:''}</button>`;
 // name first, then other names, then (in the word lists) the explanation
@@ -237,7 +260,7 @@ let wq={k:'',s:''},wg={k:'',s:''},wl=[];
 const saveW=()=>save('wctx',wctx);
 const wstart=(q,t,rnd,first)=>{if(!q.length)return;q=rnd?shuf(q):[...q];wctx={t,rnd:!!rnd,q,p:first?Math.max(0,q.indexOf(first)):0};saveW();trail=[];go('word-'+q[wctx.p])};
 // from a list the lesson is that list, from a card or another word it is all words of that kind
-const openWord=id=>{const c=last.startsWith('card-'),t=id[0];if(c)trail.push({h:last,n:by[last.slice(5)].n,y:scrollY,ctx});
+const openWord=id=>{const c=last.startsWith('card-'),t=id[0];if(last==='word-'+id)return;if(c)trail.push({h:last,n:by[last.slice(5)].n,y:scrollY,ctx});else if(last.startsWith('word-'))trail.push({h:last,n:WI[last.slice(5)].n,y:scrollY,wctx:{...wctx}});
 const inList=last==='words-'+t&&!wq[t];const q=(inList?wl:W[t]).map(w=>w.id);if(inList||!wctx||wctx.t!==t||!wctx.q.includes(id))wctx={t,rnd:false,q:q.includes(id)?q:W[t].map(w=>w.id),p:0};wctx.p=wctx.q.indexOf(id);saveW();jump=true;go('word-'+id)};
 const wstep=d=>{const p=wctx.p+d;if(p<0||p>=wctx.q.length)return;wctx.p=p;saveW();go('word-'+wctx.q[p])};
 function words(t){if(!WT[t])t='k';const all=W[t],gs=[...new Set(all.map(w=>w.g))];
@@ -255,15 +278,15 @@ $('#wo').onclick=()=>wstart(wl.map(w=>w.id),t,false);$('#ws').onclick=()=>wstart
 let sure=false;$('#wr').onclick=()=>{if(!sure){sure=true;$('#wr').textContent=`Tap again to reset ${all.filter(w=>wseen[w.id]).length} words`;return}sure=false;all.forEach(w=>delete wseen[w.id]);save('wseen',wseen);$('#wr').textContent='Reset progress';draw()}}
 const kwHead=id=>{const w=WI[kwOf(id)]||/^kw\d/.test(id)&&WI['k-'+KW[+id.slice(2)].toLowerCase().replace(/[^a-z0-9]+/g,'-')];return w?`<p style="margin-top:10px">${wplain(defOf(w))}</p><button style="margin-top:10px" data-word="${w.id}">How ${e(w.n)} works</button>`:''};
 function word(id){const w=WI[id],t=id[0];if(!wctx||!wctx.q.includes(id)){wctx={t,rnd:false,q:W[t].map(x=>x.id),p:0}}wctx.p=wctx.q.indexOf(id);saveW();
-const ex=(w.ex||[]).map(k=>by[k]).filter(Boolean),kw=t==='k',vt=kw?'Keyword':'Slang',old=KW.findIndex(x=>x.toLowerCase()===w.n.toLowerCase());
+const o={self:id},ex=(w.ex||[]).map(k=>by[k]).filter(Boolean),kw=t==='k',vt=kw?'Keyword':'Slang',old=KW.findIndex(x=>x.toLowerCase()===w.n.toLowerCase());
 v.innerHTML=`<div class="mat"><div class="w"><div class="top">${trail.length?`<button class="main" data-back>Back to ${e(trail.at(-1).n)}</button>`:''}<button data-go="words-${t}">${WT[t][0]}, ${wctx.p+1} of ${wctx.q.length}</button><div class="seg" role="group" aria-label="Order"><button id="o0" aria-pressed="${!wctx.rnd}">In order</button><button id="o1" aria-pressed="${wctx.rnd}">Shuffle</button></div></div>
-<div class="stage ws"><button class="arrow" id="pv" aria-label="Previous word" ${wctx.p?'':'disabled'}>${I.l}</button><div class="pic wt"><small>${vt}: ${e(w.g)}</small><h1>${e(w.n)}</h1><p>${wplain(defOf(w))}</p></div><button class="arrow" id="nx" aria-label="Next word" ${wctx.p<wctx.q.length-1?'':'disabled'}>${I.r}</button></div></div></div>
+<div class="stage ws"><button class="arrow" id="pv" aria-label="Previous word" ${wctx.p?'':'disabled'}>${I.l}</button><div class="pic wt"><small>${vt}: ${e(w.g)}</small><h1>${e(w.n)}</h1><p>${w.m?rich(w.m,o):terms(w.o,{...o,rx:cardRx([])})}</p></div><button class="arrow" id="nx" aria-label="Next word" ${wctx.p<wctx.q.length-1?'':'disabled'}>${I.r}</button></div></div></div>
 <section class="w"><div class="txt"><div class="head"><small id="sn"></small><button id="hv" class="${wfav[id]?'on':''}" aria-pressed="${!!wfav[id]}" aria-label="Favorite" style="color:#d81e4f">${I.h}</button></div>
 ${w.also?`<p><b>Also:</b> ${w.also.map(e).join(', ')}</p>`:''}
-${kw&&w.o&&w.m?`<h2>On the card</h2><p class="rules">${mana(w.o)}</p>`:''}
-${w.r?`<h2>${kw?'Rules to know':'When you hear it'}</h2>${kw?`<ul>${w.r.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>`:w.r.map(x=>`<p>${rich(x)}</p>`).join('')}`:''}
-${w.say?`<blockquote>“${rich(w.say)}”</blockquote>`:''}
-${w.q?`<h2>In a game</h2>${w.q.map(([q,a])=>`<div class="combo"><p>${rich(q)}</p><details><summary>Show answer</summary><p>${rich(a)}</p></details></div>`).join('')}`:''}
+${kw&&w.o&&w.m?`<h2>On the card</h2><p class="rules">${terms(w.o,{...o,rx:cardRx([])})}</p>`:''}
+${w.r?`<h2>${kw?'Rules to know':'When you hear it'}</h2>${kw?`<ul>${w.r.map(x=>`<li>${rich(x,o)}</li>`).join('')}</ul>`:w.r.map(x=>`<p>${rich(x,o)}</p>`).join('')}`:''}
+${w.say?`<blockquote>“${rich(w.say,o)}”</blockquote>`:''}
+${w.q?`<h2>In a game</h2>${w.q.map(([q,a])=>`<div class="combo"><p>${rich(q,o)}</p><details><summary>Show answer</summary><p>${rich(a,o)}</p></details></div>`).join('')}`:''}
 ${ex.length?`<h2>${kw?'Cards with it':'Example cards'}</h2><div class="parts">${ex.map(c=>`<button data-wcard="${c.k}">${im(sidOf(c),c.n)}${e(c.n)}</button>`).join('')}</div>`:''}
 ${w.c?`<p><button data-go="cat-${old>=0?'kw'+old:'w-'+id.slice(2)}">${w.c===1?'Show the only card':`Learn all ${N(w.c)} cards`} with ${e(w.n)}</button></p>`:''}
 ${w.rel?.length?`<h2>Related</h2><div class="row">${w.rel.map(i=>WI[i]).filter(Boolean).map(x=>`<button class="kw" data-word="${x.id}">${e(x.n)}</button>`).join('')}</div>`:''}</div></section>`;
@@ -277,8 +300,8 @@ $('#o1').onclick=()=>{if(wctx.rnd)return;const p=wctx.p;wctx={...wctx,rnd:true,q
 const st=$('.stage');st.ontouchstart=ev=>{tx=ev.touches[0].clientX};st.ontouchend=ev=>{const d=ev.changedTouches[0].clientX-tx;if(Math.abs(d)>60)wstep(d<0?1:-1)}}
 
 // ---------- routing ----------
-async function route(){const my=++tok;shut();const wasJump=jump,h=location.hash.slice(1)||'home',[a,...r]=h.split('-'),x=r.join('-');jump=false;clearTimeout(timer);clearTimeout(ft);if(last&&!/^(card|word)-/.test(last))pos[last]=scrollY;const isNew=fresh;fresh=false;
-let keep=null;if(a!=='card'&&a!=='word')trail=[];else if(trail.length&&trail.at(-1).h===h){const t=trail.pop();keep=t.y;if(t.ctx){ctx=t.ctx;saveQ()}}
+async function route(){const my=++tok;shut();popOff();const wasJump=jump,h=location.hash.slice(1)||'home',[a,...r]=h.split('-'),x=r.join('-');jump=false;clearTimeout(timer);clearTimeout(ft);if(last&&!/^(card|word)-/.test(last))pos[last]=scrollY;const isNew=fresh;fresh=false;
+let keep=null;if(a!=='card'&&a!=='word')trail=[];else if(trail.length&&trail.at(-1).h===h){const t=trail.pop();keep=t.y;if(t.ctx){ctx=t.ctx;saveQ()}if(t.wctx)wctx=t.wctx}
 if(a==='card'&&from?.k===x&&!isNew&&last.startsWith('deck')){ctx={cat:from.cat,rnd:from.rnd,q:from.q,p:from.p};saveQ();keep=from.y;from=null}
 const code=setOf(a==='card'?ctx?.cat:x),did=a==='deck'?x:a==='card'?deckOf(ctx?.cat):'';let d;
 document.body.classList.add('busy');
@@ -290,7 +313,7 @@ else if(a==='word'&&WI[x])word(x);else if(a==='words')words(x);else if(a==='cat'
 document.querySelectorAll('nav button').forEach(b=>b.dataset.go===h||b.dataset.go==='words-k'&&a.startsWith('word')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
 if(h!==last)scrollTo(0,keep!=null?keep:a==='word'&&last.startsWith('word-')&&!wasJump?y:a==='card'&&last.startsWith('card')&&!wasJump?(backY??y):a!=='card'&&a!=='word'&&/^(card|cat|deck|word)/.test(last)&&pos[h]||0);if(!wasJump)backY=null;last=h;dock()}
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
-if(d.go)go(d.go);else if('back'in d)go(trail.at(-1).h);else if(d.word)openWord(d.word);else if(d.wcard){trail.push({h:last,n:WI[last.slice(5)].n,y:scrollY});jump=true;go('card-'+d.wcard)}else if(d.deck){const k=location.hash.slice(6);from={k,cat:ctx.cat,rnd:ctx.rnd,q:ctx.q,p:ctx.p,y:scrollY};delete pos['deck-'+d.deck];go('deck-'+d.deck)}else if(d.card)v.onclickCard?.(d.card);else if(d.jump){if(!$('.top .main'))backY=scrollY;jump=true;go('card-'+d.jump)}else if(d.day)start('all',true,d.day);
+if(b.id==='popx')return popOff(true);if(d.term)return popOn(b);if(d.go)go(d.go);else if('back'in d)go(trail.at(-1).h);else if(d.word)openWord(d.word);else if(d.wcard){trail.push({h:last,n:WI[last.slice(5)].n,y:scrollY});jump=true;go('card-'+d.wcard)}else if(d.deck){const k=location.hash.slice(6);from={k,cat:ctx.cat,rnd:ctx.rnd,q:ctx.q,p:ctx.p,y:scrollY};delete pos['deck-'+d.deck];go('deck-'+d.deck)}else if(d.card)v.onclickCard?.(d.card);else if(d.jump){if(!$('.top .main'))backY=scrollY;jump=true;go('card-'+d.jump)}else if(d.day)start('all',true,d.day);
 else if(d.pr){v.choose(+d.pr);$(`[data-pr="${d.pr}"]`)?.focus({preventScroll:true})}
 else if(d.sg){sg=d.sg;document.querySelectorAll('[data-sg]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sg===sg));$('#sfb').textContent=GR[sg][0];if(sq){sq='';$('#sq').value=''}setList();scrollTo(0,Math.min(scrollY,$('#sbox').offsetTop))}
 else if(d.r)v.onchip('r',d.r);else if(d.col)v.onchip('col',d.col);

@@ -1,7 +1,8 @@
 Keywords for the Words page. One block per keyword:
 #  name | group      =  what it does      -  a rule worth knowing
 ?  a situation       !  the answer        &  related keywords      ~  example cards (left out: the most played cards with the keyword)
-[[Card name]] becomes a link to the card. Keywords without a block get the official reminder text from a card.
+[[Card name]] becomes a link to the card.
+Other texts link to a word by its name and plural.  +  adds more forms,  *  replaces them (* - means never).  "with |reach" links reach only after "with", "|counter| target" links counter only before "target". Keywords without a block get the official reminder text from a card.
 
 # Flying | Evergreen
 = Can only be blocked by creatures with flying or reach.
@@ -14,6 +15,7 @@ Keywords for the Words page. One block per keyword:
 & Reach, Menace, Trample
 
 # Reach | Evergreen
+* or |reach, with |reach, has |reach, have |reach, and |reach, gains |reach, gain |reach
 = Can block creatures with flying.
 - Reach does not make the creature a flyer. When it attacks, any creature can block it.
 - Cards that hit only creatures with flying ignore creatures with reach.
@@ -88,6 +90,7 @@ Keywords for the Words page. One block per keyword:
 & Haste, Defender
 
 # Haste | Evergreen
++ summoning sick, summoning sickness
 = Can attack and use its tap abilities right away.
 - Without haste, a creature must be under your control since your turn began before it may attack or use an ability with {T} or {Q} in its cost. Players call this summoning sickness.
 - Abilities without a tap symbol in the cost work at once, even without haste.
@@ -98,6 +101,7 @@ Keywords for the Words page. One block per keyword:
 & Convoke, Crew, Flash
 
 # Flash | Evergreen
+* has |flash, have |flash, with |flash, had |flash, and |flash, gains |flash
 = You may cast it any time you could cast an instant.
 - You can cast it on an opponent's turn, during combat or in response to a spell.
 - Flash changes only when you may cast the card. A creature still cannot attack at once without haste.
@@ -159,6 +163,7 @@ Keywords for the Words page. One block per keyword:
 & Destroy, Exile, Sacrifice, Deathtouch
 
 # Protection | Permanents
+* |protection| from, and |protection
 = It cannot be damaged, enchanted, equipped, blocked or targeted by whatever it has protection from.
 - Memory aid: DEBT. Damage is prevented, Enchanted or Equipped is not possible, Blocked is not possible, Targeted is not possible.
 - It works against your own cards as well.
@@ -180,6 +185,7 @@ Keywords for the Words page. One block per keyword:
 & Reach, Vigilance
 
 # Enchant | Evergreen
+* |enchant| creature, |enchant| permanent, |enchant| player, |enchant| land, |enchant| artifact
 = Says what an Aura can be attached to, for example "enchant creature".
 - An Aura spell targets what it will enchant. If that target is gone when it resolves, the Aura goes to the graveyard.
 - When the enchanted permanent leaves, the Aura goes to the graveyard too.
@@ -191,6 +197,7 @@ Keywords for the Words page. One block per keyword:
 ~ Rancor; Pacifism; Darksteel Mutation; Kenrith's Transformation
 
 # Equip | Evergreen
++ |equipped| creature
 = Pay the cost to attach the Equipment to a creature you control.
 - You can equip only when you could cast a sorcery: in your main phase with an empty stack.
 - When the creature leaves, the Equipment stays on the battlefield and can be attached again.
@@ -211,6 +218,7 @@ Keywords for the Words page. One block per keyword:
 & Magecraft, Storm, Double strike
 
 # Destroy | Actions
++ destroyed
 = Put a permanent from the battlefield into its owner's graveyard.
 - Lethal damage destroys a creature as well.
 - Indestructible stops it. So does regeneration.
@@ -221,6 +229,7 @@ Keywords for the Words page. One block per keyword:
 ~ Murder; Vindicate; Beast Within; Wrath of God
 
 # Exile | Actions
++ exiled, exiling
 = Put a card into the exile zone, away from battlefield, hand and graveyard.
 - An exiled creature did not die, so death triggers do not happen.
 - Exile gets past indestructible.
@@ -233,6 +242,7 @@ Keywords for the Words page. One block per keyword:
 ~ Swords to Plowshares; Path to Exile; Farewell; Anguished Unmaking
 
 # Sacrifice | Actions
++ sacrificed, sacrificing
 = Move a permanent you control from the battlefield to its owner's graveyard.
 - You can sacrifice only permanents you control.
 - It is not destruction, so indestructible and regeneration do not help.
@@ -245,6 +255,7 @@ Keywords for the Words page. One block per keyword:
 ~ Ashnod's Altar; Viscera Seer; Village Rites; Diabolic Edict
 
 # Counter | Actions
+* |counter| target, |counters| it, |counter| it unless, |counter| that spell, |counter| the spell, |counter| one spell, |counter| all, |counters| your, |countered, |countering, normal |counter
 = Cancel a spell or ability on the stack, so that it has no effect.
 - You can counter a spell only while it is on the stack. Once a permanent is on the battlefield, it is too late.
 - "Counter target spell" does not hit abilities. That takes a card like [[Stifle]].
@@ -274,6 +285,7 @@ Keywords for the Words page. One block per keyword:
 & Scry, Mill, Flashback, Delirium
 
 # Mill | Actions
++ milled, milling
 = Put that many cards from the top of a library into its owner's graveyard.
 - An empty library alone does not lose the game. You lose when you must draw a card and cannot.
 - Milling is not discarding, and it does not target the cards.
@@ -284,6 +296,7 @@ Keywords for the Words page. One block per keyword:
 & Surveil, Dredge, Delve
 
 # Fight | Actions
+* in a |fight, for |fights, |fights| a, |fight| spells, creature |fights, it |fights, |fights| target, |fights| another, |fights| up to, to |fight| a
 = Two creatures each deal damage equal to their power to the other.
 - This is not combat damage. First strike, double strike and trample do nothing here.
 - Deathtouch and lifelink work.
@@ -306,6 +319,7 @@ Keywords for the Words page. One block per keyword:
 & Infect, Toxic, Modular
 
 # Goad | Actions
++ goaded
 = Until your next turn, that creature must attack each combat if able, and must attack a player other than you if able.
 - It matters in games with several players, where it turns opponents against each other.
 - A goaded creature that is tapped or summoning sick on its controller's turn does not have to attack.
@@ -324,6 +338,7 @@ Keywords for the Words page. One block per keyword:
 & Treasure, Food, Affinity, Metalcraft
 
 # Treasure | Actions
+* treasure token, treasure tokens, treasures, or |treasure
 = An artifact token with "{T}, Sacrifice this token: Add one mana of any color."
 - It gives mana once, and it can do so in the turn it was made, because only creatures are summoning sick.
 - Using a Treasure for mana cannot be responded to.
@@ -332,6 +347,7 @@ Keywords for the Words page. One block per keyword:
 & Investigate, Food, Affinity
 
 # Food | Actions
+* food token, food tokens, a |food, foods
 = An artifact token with "{2}, {T}, Sacrifice this token: You gain 3 life."
 - Like all tokens, it is gone for good once it leaves the battlefield.
 - Many decks use Food as a cheap artifact to sacrifice, not for the life.
@@ -340,6 +356,7 @@ Keywords for the Words page. One block per keyword:
 & Treasure, Investigate, Sacrifice
 
 # Connive | Actions
+* connives
 = Draw a card, then discard a card. If you discarded a nonland card, the creature gets a +1/+1 counter.
 - With a number, such as connive 2, you draw and discard that many and get a counter for each nonland card.
 - If the creature has left the battlefield, you still draw and discard.
@@ -348,6 +365,7 @@ Keywords for the Words page. One block per keyword:
 & Explore, Madness, Surveil
 
 # Explore | Actions
+* creature |explores, it |explores
 = Reveal the top card of your library. A land goes to your hand. Otherwise the creature gets a +1/+1 counter, and you may put the card back or into your graveyard.
 - Either way you gain something: a land or a bigger creature plus a better next draw.
 ? Your creature explores and you reveal an expensive spell, but you only have two lands.
@@ -355,6 +373,7 @@ Keywords for the Words page. One block per keyword:
 & Scry, Surveil, Connive
 
 # Transform | Actions
++ transformed
 = Turn a double-faced card over to its other side.
 - It stays the same permanent: counters, Auras and damage stay, and it does not become summoning sick again.
 - The mana value of the back is the one of the front side.
@@ -363,6 +382,7 @@ Keywords for the Words page. One block per keyword:
 & Exile, Daybound
 
 # Manifest | Actions
++ manifested
 = Put a card onto the battlefield face down as a 2/2 creature. You may turn it face up for its mana cost if it is a creature card.
 - Anything can be under it. A manifested land or instant stays a 2/2 until it leaves.
 - Turning it face up does not use the stack, so nobody can respond.
@@ -371,6 +391,7 @@ Keywords for the Words page. One block per keyword:
 & Morph, Transform
 
 # Regenerate | Actions
++ regenerated, regeneration
 = The next time the creature would be destroyed this turn, it is instead tapped, healed and removed from combat.
 - Use it before the destruction happens, for example in response to a removal spell.
 - It does not help against exile, sacrifice or toughness 0.
@@ -379,6 +400,7 @@ Keywords for the Words page. One block per keyword:
 & Destroy, Indestructible, Umbra armor
 
 # Kicker | Casting
++ kicked
 = Pay an extra cost while casting the spell to get an extra effect.
 - You decide and pay while casting. You cannot kick a spell later.
 - The mana value of the spell does not change.
@@ -399,6 +421,7 @@ Keywords for the Words page. One block per keyword:
 & Mill, Escape, Surveil
 
 # Cycling | Casting
++ cycled
 = Pay the cost and discard the card to draw a card.
 - Cycling is an ability, not a spell. A normal counterspell cannot stop it.
 - You can do it whenever you could cast an instant.
@@ -426,6 +449,7 @@ Keywords for the Words page. One block per keyword:
 & Convoke, Affinity, Mill, Escape
 
 # Affinity | Casting
+* |affinity| for, for |affinity, has |affinity
 = The spell costs {1} less for each permanent you control of the named kind, for example artifacts.
 - It lowers only the generic part of the cost, never the colored symbols.
 - Nothing is tapped or used up.
@@ -453,6 +477,7 @@ Keywords for the Words page. One block per keyword:
 & Storm, Discover, Counter
 
 # Storm | Casting
+* has |storm, a |storm| spell, the |storm| ability, a |storm| deck
 = When you cast it, copy it for each spell cast before it this turn.
 - Spells of all players count, also countered ones.
 - The copies are not cast. They do not raise the storm count.
@@ -462,6 +487,7 @@ Keywords for the Words page. One block per keyword:
 & Cascade, Counter, Magecraft, Treasure
 
 # Suspend | Casting
+* suspend cards, suspended card, suspended cards, has |suspend, have |suspend
 = Pay the suspend cost and exile the card with time counters. Remove one each upkeep. When the last is gone, you may cast it for free.
 - Suspending is not casting, so it cannot be countered at that moment. The later cast can be.
 - A creature cast this way has haste.
@@ -470,6 +496,7 @@ Keywords for the Words page. One block per keyword:
 & Foretell, Cascade, Plot, Haste
 
 # Madness | Casting
+* a |madness| creature, has |madness, madness cost
 = If you discard it, you may cast it for its madness cost instead of putting it into the graveyard.
 - It does not matter why you discard: a cost, an opponent's effect or too many cards in hand.
 - You cast it right then, even if it is a sorcery or a creature on an opponent's turn.
@@ -478,6 +505,7 @@ Keywords for the Words page. One block per keyword:
 & Cycling, Connive, Flashback
 
 # Evoke | Casting
+* evoke cost
 = Cast the creature for a cheaper cost. When it enters, it is sacrificed.
 - Its "when this enters" ability still triggers. You pay less and get only the effect.
 - Entering and sacrificing both use the stack, so you can act in between.
@@ -486,6 +514,7 @@ Keywords for the Words page. One block per keyword:
 & Sacrifice, Exile, Kicker
 
 # Overload | Casting
+* overload cost
 = Pay the overload cost and the spell hits each instead of one target.
 - It no longer targets, so hexproof, shroud and ward do not help against it.
 - You must decide while casting.
@@ -494,6 +523,7 @@ Keywords for the Words page. One block per keyword:
 & Hexproof, Ward, Kicker
 
 # Foretell | Casting
+* foretell cost, foretold, foretell cards
 = In your turn, pay {2} and exile the card face down. Cast it on a later turn for its foretell cost.
 - You spread the cost over two turns and protect the card from discard.
 - Foretelling does not use the stack, so nobody can respond to it.
@@ -502,6 +532,7 @@ Keywords for the Words page. One block per keyword:
 & Suspend, Plot, Flashback
 
 # Plot | Casting
+* plotted
 = Pay the plot cost and exile the card. Cast it on a later turn for free.
 - Plotting works only in your main phase with an empty stack. So does casting it later.
 - On the turn you cast it, all your mana is free for other spells.
@@ -510,6 +541,7 @@ Keywords for the Words page. One block per keyword:
 & Foretell, Suspend, Storm
 
 # Escape | Casting
+* may |escape, |escaped creature
 = Cast the card from your graveyard by paying the escape cost, which includes exiling other cards from it.
 - It can come back again and again, as long as enough other cards are in the graveyard.
 - Exiling the graveyard is the best answer.
@@ -518,6 +550,7 @@ Keywords for the Words page. One block per keyword:
 & Flashback, Delve, Exile, Mill
 
 # Warp | Casting
+* warp cost
 = Cast it from your hand for a cheaper cost. At the end of the turn it is exiled, and you may cast it from exile on a later turn.
 - You get its "when this enters" ability early and the full card later.
 - From exile you pay the normal mana cost, not the warp cost.
@@ -526,6 +559,7 @@ Keywords for the Words page. One block per keyword:
 & Evoke, Dash, Foretell
 
 # Dash | Casting
+* dash cost
 = Cast the creature for its dash cost. It gains haste and returns to your hand at the end of the turn.
 - It dodges sorcery-speed removal, since it is in your hand on other players' turns.
 - You pay the cost again every turn.
@@ -541,6 +575,7 @@ Keywords for the Words page. One block per keyword:
 & Kicker, Flashback, Counter
 
 # Rebound | Casting
+* has |rebound, have |rebound, gains |rebound
 = If you cast it from your hand, it is exiled when it resolves, and you may cast it again for free in your next upkeep.
 - If the first one is countered, there is no second one.
 - The second casting comes from exile, so it does not rebound again.
@@ -557,6 +592,7 @@ Keywords for the Words page. One block per keyword:
 & Counter, Morph, Ward
 
 # Miracle | Casting
+* a |miracle| card, has |miracle, the |miracle| cost
 = If it is the first card you draw in a turn, you may cast it right away for its miracle cost.
 - It works on opponents' turns too, if you draw a card there.
 - You must reveal it before it mixes with your hand, so look at the first card of each turn with care.
@@ -565,6 +601,7 @@ Keywords for the Words page. One block per keyword:
 & Scry, Flash
 
 # Morph | Casting
+* a |morph, morph cost, has |morph, have |morph
 = Cast it face down as a 2/2 creature for {3}. Turn it face up at any time for its morph cost.
 - Turning it face up does not use the stack and cannot be responded to.
 - Face down it has no name, no color and no abilities.
@@ -583,6 +620,7 @@ Keywords for the Words page. One block per keyword:
 & Flash, Dash, Flying
 
 # Bestow | Casting
+* bestow cost, bestowed
 = Cast it as a creature, or for its bestow cost as an Aura on another creature.
 - If the enchanted creature leaves, the bestowed card stays and becomes a creature.
 - That avoids the usual risk of losing two cards with an Aura.
@@ -591,6 +629,7 @@ Keywords for the Words page. One block per keyword:
 & Enchant, Umbra armor
 
 # Infect | Creatures
+* with |infect, from |infect, has |infect, have |infect
 = Deals damage to creatures as -1/-1 counters and to players as poison counters.
 - A player with ten poison counters loses. The starting life does not matter, so in Commander it is also ten.
 - Players do not lose life from infect damage.
@@ -609,6 +648,7 @@ Keywords for the Words page. One block per keyword:
 & Infect, Proliferate, Double strike
 
 # Persist | Creatures
+* a |persist| creature, of |persist, has |persist, have |persist
 = When it dies without a -1/-1 counter on it, it returns with a -1/-1 counter.
 - It comes back once. The second time it has the counter and stays dead.
 - A +1/+1 counter and a -1/-1 counter on the same creature remove each other.
@@ -617,6 +657,7 @@ Keywords for the Words page. One block per keyword:
 & Undying, Sacrifice, Infect
 
 # Undying | Creatures
+* has |undying, have |undying, |undying| creature
 = When it dies without a +1/+1 counter on it, it returns with a +1/+1 counter.
 - It is the mirror of persist: it comes back bigger.
 - Exile and returning it to hand get around it.
@@ -633,6 +674,7 @@ Keywords for the Words page. One block per keyword:
 & Sacrifice, Exile, Haste
 
 # Exalted | Creatures
+* -
 = Whenever a creature you control attacks alone, it gets +1/+1 until end of turn.
 - Every exalted ability you control triggers, also those on creatures that stay home.
 ? You control four creatures with exalted and attack with only one of them, a 2/2.
@@ -640,6 +682,7 @@ Keywords for the Words page. One block per keyword:
 & Vigilance, Flying, Double strike
 
 # Evolve | Creatures
+* with |evolve, has |evolve, have |evolve
 = Gets a +1/+1 counter whenever a creature with greater power or toughness enters under your control.
 - Either power or toughness is enough.
 - Tokens count as well.
@@ -648,6 +691,7 @@ Keywords for the Words page. One block per keyword:
 & Modular, Proliferate
 
 # Extort | Creatures
+* has |extort, have |extort, extort ability
 = Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much.
 - Each extort ability triggers separately, and you can pay once for each.
 - It targets nobody, so hexproof players lose life too.
@@ -656,6 +700,7 @@ Keywords for the Words page. One block per keyword:
 & Lifelink, Storm
 
 # Exploit | Creatures
+* -
 = When it enters, you may sacrifice a creature, usually for an extra effect.
 - You can sacrifice the exploiting creature itself.
 - You need not decide until the trigger resolves.
@@ -680,6 +725,7 @@ Keywords for the Words page. One block per keyword:
 & Affinity
 
 # Crew | Permanents
+* or |crew, can |crew, |crewed, |crews| a
 = Tap creatures with enough total power to turn the Vehicle into a creature until end of turn.
 - Summoning sick creatures can crew.
 - The Vehicle itself can be summoning sick, if it came into play this turn.
@@ -691,6 +737,7 @@ Keywords for the Words page. One block per keyword:
 & Haste, Equip, Saddle
 
 # Partner | Permanents
+* have |partner, has |partner
 = You can have two commanders if both have partner.
 - The deck may use the colors of both.
 - Each commander has its own extra cost for recasting and its own commander damage.
@@ -699,6 +746,7 @@ Keywords for the Words page. One block per keyword:
 & Companion, Choose a background
 
 # Companion | Permanents
+* your |companion
 = If your deck follows its condition, you may start with it outside the game. Once per game, pay {3} to put it into your hand.
 - You can pay the {3} only when you could cast a sorcery.
 - You show it to all players before the game starts.
@@ -707,6 +755,7 @@ Keywords for the Words page. One block per keyword:
 & Partner
 
 # Phasing | Permanents
+* phases out, phase out, phased-out, has |phasing, have |phasing
 = A phased-out permanent is treated as if it did not exist, until it phases in before its controller untaps.
 - It does not leave the battlefield, so "leaves" and "enters" abilities do not trigger.
 - Counters stay on it. Auras and Equipment attached to it phase out with it.
@@ -723,6 +772,7 @@ Keywords for the Words page. One block per keyword:
 & Enchant, Destroy, Regenerate
 
 # Dredge | Permanents
+* has |dredge, have |dredge, a |dredge| card, |dredge| cards
 = If you would draw a card, you may instead mill that many cards and return this card from your graveyard to your hand.
 - You need at least that many cards in your library.
 - It replaces a draw, so you did not draw a card.
@@ -731,6 +781,7 @@ Keywords for the Words page. One block per keyword:
 & Mill, Flashback, Escape
 
 # Modular | Creatures
+* has |modular, a |modular| creature
 = Enters with that many +1/+1 counters. When it dies, you may put its +1/+1 counters on an artifact creature.
 - All its +1/+1 counters move, also those it got later.
 ? An opponent exiles your modular creature.
@@ -738,6 +789,7 @@ Keywords for the Words page. One block per keyword:
 & Proliferate, Evolve, Sacrifice
 
 # Landwalk | Creatures
+* islandwalk, swampwalk, forestwalk, mountainwalk, plainswalk, landwalk
 = Cannot be blocked while the defending player controls a land of the named type, such as a Swamp for swampwalk.
 - Nonbasic lands count if they have the type. [[Watery Grave]] is an Island and a Swamp.
 ? Your creature has islandwalk. Whom do you attack in a four-player game?
@@ -753,6 +805,7 @@ Keywords for the Words page. One block per keyword:
 & Domain, Constellation
 
 # Threshold | Ability words
+* -
 = Gets better while seven or more cards are in your graveyard.
 - The game checks it all the time. When your graveyard shrinks below seven, the bonus is gone at once.
 ? You have exactly seven cards in your graveyard. In combat an opponent exiles one of them.
@@ -760,6 +813,7 @@ Keywords for the Words page. One block per keyword:
 & Delirium, Mill, Surveil
 
 # Delirium | Ability words
+* -
 = Gets better while there are four or more card types among cards in your graveyard.
 - Types count, not cards. An artifact creature brings two types at once.
 - Types are for example land, creature, instant, sorcery, artifact, enchantment and planeswalker.
@@ -775,6 +829,7 @@ Keywords for the Words page. One block per keyword:
 & Affinity, Improvise, Treasure
 
 # Raid | Ability words
+* creature with |raid
 = Gives a bonus if you attacked this turn.
 - Attacking is enough. The attack need not deal damage.
 ? You hold a creature with raid and have one attacker on the board. When do you cast the creature?
@@ -782,6 +837,7 @@ Keywords for the Words page. One block per keyword:
 & Menace, Haste
 
 # Morbid | Ability words
+* -
 = Gives a bonus if a creature died this turn.
 - Any creature counts, also an opponent's or a token.
 - Exiled creatures did not die.
@@ -797,6 +853,7 @@ Keywords for the Words page. One block per keyword:
 & Prowess, Storm
 
 # Constellation | Ability words
+* with |constellation
 = Triggers whenever an enchantment enters under your control.
 - Auras, enchantment creatures and enchantment tokens count.
 - The card with constellation usually counts itself when it is an enchantment.
@@ -805,6 +862,7 @@ Keywords for the Words page. One block per keyword:
 & Landfall, Enchant, Bestow
 
 # Heroic | Ability words
+* |heroic| creature
 = Triggers whenever you cast a spell that targets the creature.
 - Only your own spells count, and only spells. An equip ability does not trigger it.
 - It triggers on casting, so it resolves before the spell.
@@ -813,6 +871,7 @@ Keywords for the Words page. One block per keyword:
 & Prowess, Enchant, Hexproof
 
 # Domain | Ability words
+* your |domain
 = Counts the basic land types among lands you control: Plains, Island, Swamp, Mountain and Forest.
 - The maximum is five.
 - Nonbasic lands count with their types. A card with three types brings three at once.
@@ -821,6 +880,7 @@ Keywords for the Words page. One block per keyword:
 & Landfall
 
 # Enrage | Ability words
+* with |enrage, trigger |enrage
 = Triggers whenever the creature is dealt damage.
 - Any damage counts, also from your own cards.
 - If several sources deal damage at the same time, it triggers once.

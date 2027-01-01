@@ -6,15 +6,18 @@ REG=lambda c:not c["fl"]&1
 # variants of an explained keyword, and words that work only on Magic Arena
 SKIP=re.compile(r"(?!land|basic land).*(cycling|walk)$|(legendary|nonbasic) landwalk$|typecycling|landcycling|specialize|double team|intensity|double|triple|convert|hexproof from|commander ninjutsu|double agenda")
 slug=lambda s:re.sub(r"[^a-z0-9]+","-",s.lower()).strip("-")
+# texts link to a word wherever one of its forms stands: its name, its plural and what content/ adds
+def forms(n): n=n.lower(); return [n] if n.endswith("s") else [n,n+"s"]
+phrases=lambda x:[y.strip().lower() for y in x.split(", ") if y.strip()]
 def read(path):
     out=[]
     for n,l in enumerate(open(path,encoding="utf-8"),1):
-        l=l.rstrip("\n"); m=re.match(r"([#=\-?!&~@\"]) (\S.*)",l)
+        l=l.rstrip("\n"); m=re.match(r"([#=\-?!&~@\"*+]) (\S.*)",l)
         if not m: continue
         t,x=m[1],m[2].strip()
         if t=="#" :
             if " | " not in x: continue
-            a,g=x.split(" | "); out.append(dict(n=a,g=g,m="",r=[],q=[],rel=[],ex=[],also=[],say=""))
+            a,g=x.split(" | "); out.append(dict(n=a,g=g,m="",r=[],q=[],rel=[],ex=[],also=[],say="",l=forms(a)))
         elif not out: continue
         elif t=="=": out[-1]["m"]=x
         elif t=="-": out[-1]["r"].append(x)
@@ -23,6 +26,8 @@ def read(path):
         elif t=="&": out[-1]["rel"]=[y.strip() for y in x.split(", ")]
         elif t=="~": out[-1]["ex"]=[y.strip() for y in x.split(";")]
         elif t=="@": out[-1]["also"]=[y.strip() for y in x.split(", ")]
+        elif t=="+": out[-1]["l"]+=phrases(x)
+        elif t=="*": out[-1]["l"]=[] if x=="-" else phrases(x)
         elif t=='"': out[-1]["say"]=x
     return out
 def build(folder,official,cards,names):
@@ -42,7 +47,7 @@ def build(folder,official,cards,names):
     for k in sorted(official["keywordAbilities"]):
         if k.lower() in have or SKIP.fullmatch(k.lower()): continue
         t=reminder(k)
-        if t: K.append(dict(n=k,g="More keywords",m="",r=[],q=[],rel=[],ex=[],also=[],say="",o=t))
+        if t: K.append(dict(n=k,g="More keywords",m="",r=[],q=[],rel=[],ex=[],also=[],say="",l=[],o=t))
     groups=list(dict.fromkeys(w["g"] for w in K)); K.sort(key=lambda w:(groups.index(w["g"]),w["n"].lower()))
     for w in K: w.setdefault("o",reminder(w["n"]))
     sg=list(dict.fromkeys(w["g"] for w in S)); S.sort(key=lambda w:sg.index(w["g"]))
@@ -57,6 +62,9 @@ def build(folder,official,cards,names):
         c=names.get(n)
         if not c: bad.append(f"{w['n']}: no card {n}"); return None
         links[n]=c["k"]; return c["k"]
+    used={x for w in K for x in w["l"]}
+    for w in S: w["l"]=[x for x in w["l"] if x not in used]  # a keyword wins over slang with the same name
+    for w in K+S: w["l"]=[] if w["g"]=="More keywords" else list(dict.fromkeys(w["l"]))  # short entries: only on cards that have them
     lists={}
     for c in cards: c["w"]=[]
     for t,L in(("k",K),("s",S)):

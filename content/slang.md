@@ -1,6 +1,7 @@
 Slang for the Words page. One block per word:
 #  word | group      =  meaning      -  when players say it      "  how it sounds at the table
 @  other names       &  related words      ~  example cards        [[Card name]] becomes a link to the card
+Other texts link to a word by its name and plural.  +  adds more forms,  *  replaces them (* - means never).  "with |reach" links reach only after "with", "|counter| target" links counter only before "target".
 
 # Alpha strike | Combat
 = Attacking with every creature you have.
@@ -10,6 +11,7 @@ Slang for the Words page. One block per word:
 & Lethal, Crackback, Swing
 
 # Swing | Combat
+* -
 = To attack.
 - The most common word for declaring attackers, usually with the amount or the target.
 " I swing at you for five.
@@ -17,6 +19,7 @@ Slang for the Words page. One block per word:
 & Alpha strike, In the air
 
 # Chump block | Combat
++ chump-block, chump, chump-blocks
 = Blocking a big attacker with a small creature that will die and kill nothing, just to take no damage.
 - When you are low on life and need one more turn. Against trample it helps little.
 " I have to chump the Dragon with my token.
@@ -24,6 +27,7 @@ Slang for the Words page. One block per word:
 & Trade, Fodder
 
 # Trade | Combat
+* good |trade, creatures |trade, card |trades
 = Two creatures in combat kill each other. Also used when one card is exchanged for another.
 - When blocks are discussed: do you want to lose your creature if theirs dies as well?
 " My Bear trades with yours if you block.
@@ -45,6 +49,7 @@ Slang for the Words page. One block per word:
 & Evasion, Race
 
 # Lethal | Combat
+* is |lethal, as |lethal, have |lethal, had |lethal
 = Enough damage to win right now.
 - Before the last attack. "Do I have lethal?" means: is the damage on the board enough?
 " You are at six? That is lethal.
@@ -52,12 +57,14 @@ Slang for the Words page. One block per word:
 & Alpha strike, Clock, Dead on board
 
 # Clock | Combat
+* turn |clock
 = How many turns a player needs to win with the creatures in play.
 - When deciding whether to defend or to race. 5 damage per turn against 20 life is a four-turn clock.
 " I have a two-turn clock, can you stop it?
 & Race, Lethal
 
 # Race | Combat
+* to |race, decide |races
 = Both players stop blocking and attack, and whoever wins first wins.
 - When both sides have attackers that the other cannot block well. Lifelink and haste decide races.
 " I am not blocking, we are racing.
@@ -94,6 +101,7 @@ Slang for the Words page. One block per word:
 ~ Glorious Anthem; Coat of Arms; Intangible Virtue
 
 # Lord | Combat
+* lords, the |lord| first
 = A creature that makes other creatures of its type stronger.
 - In decks around one creature type, such as Elves or Zombies.
 " Kill the lord first, then the rest is harmless.
@@ -122,6 +130,7 @@ Slang for the Words page. One block per word:
 ~ Bitterblossom; Ophiomancer; Reassembling Skeleton
 
 # Curve | Mana
+* mana curve
 = How the mana costs in a deck are spread. "Curving out" is playing a card that uses all your mana on each early turn.
 - When building a deck and when judging an opening hand.
 " One-drop, two-drop, three-drop: a perfect curve.
@@ -129,6 +138,7 @@ Slang for the Words page. One block per word:
 & Drop, Tempo, Mana screw
 
 # Drop | Mana
+* early |drop, two-drop, two-drops, one-drop, land drop
 = A card you play on the turn with that much mana. "Land drop" is the one land you may play per turn.
 - When counting cards for a deck: how many two-drops do you have?
 " I missed my land drop on turn three.
@@ -166,6 +176,7 @@ Slang for the Words page. One block per word:
 ~ Sol Ring; Arcane Signet; Fellwar Stone; Thought Vessel
 
 # Mana dork | Mana
++ dork
 = A small creature that makes mana.
 - For early green creatures. They die to every small removal spell, which is why some players keep a removal spell just for them.
 " Turn one dork, go.
@@ -188,6 +199,7 @@ Slang for the Words page. One block per word:
 ~ Mana Vault; Chrome Mox; Lotus Petal; Ancient Tomb
 
 # Fixing | Mana
+* -
 = Cards that give you the right colors of mana.
 - In decks with three or more colors, and in drafts when you want to add a color.
 " The mana is fine, I have a lot of fixing.
@@ -203,6 +215,7 @@ Slang for the Words page. One block per word:
 ~ Walking Ballista; Thrasios, Triton Hero; Kenrith, the Returned King
 
 # Open mana | Mana
++ blue open
 = Untapped lands that could pay for an instant or an ability.
 - When guessing what an opponent may do. "Holding up" mana means keeping it open on purpose.
 " Two blue open. Do you have the counterspell?
@@ -278,6 +291,7 @@ Slang for the Words page. One block per word:
 ~ Swords to Plowshares; Path to Exile; Infernal Grasp; Beast Within
 
 # Board wipe | Removal
++ the |wipe, sweeper, sweepers
 = A card that removes all or most creatures or permanents at once.
 - When one player is far ahead. Players who fear a wipe keep some creatures in hand.
 " Do not overcommit, someone has a wipe for sure.
@@ -301,6 +315,7 @@ Slang for the Words page. One block per word:
 ~ Howling Mine; Winter Orb; Rule of Law; Smokestack
 
 # Bolt | Removal
+* the |bolt| is, the |bolt| and, i |bolt, |bolt| to
 = To deal 3 damage, as [[Lightning Bolt]] does. Also the card itself.
 - For many spells that deal 3, and when asking whether a creature survives one.
 " I bolt your commander.
@@ -322,6 +337,7 @@ Slang for the Words page. One block per word:
 ~ Birds of Paradise; Llanowar Elves; Lightning Bolt
 
 # Burn | Removal
+* and |burn, |burn| spells
 = Spells that deal damage directly. Also a deck that wins with them.
 - When a player counts whether spells alone can finish the game.
 " He is at four, two burn spells are enough.
@@ -329,6 +345,7 @@ Slang for the Words page. One block per word:
 ~ Lightning Bolt; Lava Spike; Fireblast; Boros Charm
 
 # Face | Removal
+* to the |face
 = The player as a target, not a creature.
 - When choosing where damage goes.
 " Bolt to the face!
@@ -336,6 +353,7 @@ Slang for the Words page. One block per word:
 & Burn, Lethal
 
 # Ping | Removal
+* i |ping, pinger
 = To deal 1 damage, often again and again. A pinger is a creature that does it.
 - Against small creatures, or to trigger other cards.
 " I ping your Elf.
@@ -374,12 +392,14 @@ Slang for the Words page. One block per word:
 ~ Counterspell; Mana Leak; Swan Song; An Offer You Can't Refuse
 
 # Answer | Removal
+* any |answer, an |answer| now, second |answer, the |answer| to, all the |answers, many |answers
 = A card that stops an opponent's card. The card it stops is the threat.
 - When the table discusses who can deal with a problem.
 " Does anyone have an answer to this?
 & Threat, Silver bullet, Removal
 
 # Threat | Removal
++ threat assessment
 = A card that will win the game if nobody deals with it.
 - When deciding what to use your removal on. "Threat assessment" is judging correctly who or what is most dangerous.
 " Your 2/2 is no threat, his enchantment is.
@@ -399,6 +419,7 @@ Slang for the Words page. One block per word:
 & Counterspell, Sac outlet, Go off
 
 # Hate | Removal
+* graveyard |hate, artifact |hate
 = Cards chosen to hurt one kind of strategy, such as graveyard hate or artifact hate.
 - When preparing for known opponents, or after losing to the same deck twice.
 " I need more graveyard hate for your deck.
@@ -435,6 +456,7 @@ Slang for the Words page. One block per word:
 & Card advantage, Blowout, Trade
 
 # Value | Cards and value
+* for |value
 = An extra benefit beyond the main effect of a card.
 - For plays that give a little more each turn. Creatures that do something when they enter are typical.
 " Blink it again, just for value.
@@ -456,6 +478,7 @@ Slang for the Words page. One block per word:
 ~ Ponder; Brainstorm; Opt; Preordain
 
 # Dig | Cards and value
+* have to |dig
 = To look at many cards of your library to find one.
 - When someone needs a certain card right now.
 " I have to dig for a land.
@@ -484,6 +507,7 @@ Slang for the Words page. One block per word:
 ~ Light Up the Stage; Jeska's Will; Reckless Impulse; Professional Face-Breaker
 
 # Wheel | Cards and value
+* -
 = All players discard their hand and draw seven new cards. Named after [[Wheel of Fortune]]. In a draft: a card comes back to you after a full round.
 - When your hand is empty and the others have many cards, or when cards punish drawing and discarding.
 " My hand is empty, so I wheel.
@@ -540,6 +564,7 @@ Slang for the Words page. One block per word:
 ~ Viscera Seer; Ashnod's Altar; Altar of Dementia; Carrion Feeder
 
 # Crack | Cards and value
+* |crack| a, i |crack
 = To sacrifice a card for its effect, such as a fetch land, Clue or Treasure. Also to open a booster.
 - When someone uses these cards, mostly at the end of a turn.
 " I crack a Clue.
@@ -568,6 +593,7 @@ Slang for the Words page. One block per word:
 & Cheat into play, Pitch
 
 # Pitch | Cards and value
+* i |pitch
 = To discard or exile a card from your hand to pay for a spell.
 - For spells that cost no mana but another card.
 " I pitch a blue card to Force.
@@ -583,6 +609,7 @@ Slang for the Words page. One block per word:
 ~ Isochron Scepter; Prodigal Sorcerer
 
 # Body | Cards and value
+* cheap |body, 2/2 |body
 = The creature itself, without its effect: its power and toughness.
 - When a card gives you an effect and also leaves a creature.
 " Draw a card and you still get a 2/2 body.
@@ -598,6 +625,7 @@ Slang for the Words page. One block per word:
 ~ Rhystic Study; The Great Henge; Skullclamp; Sylvan Library
 
 # Bear | Judging cards
+* is a |bear, my |bear
 = A 2/2 creature for two mana. Named after [[Grizzly Bears]].
 - As a measure for other creatures.
 " It is a bear with flash.
@@ -661,6 +689,7 @@ Slang for the Words page. One block per word:
 & Draft signals, Jank
 
 # Broken | Judging cards
+* is |broken
 = Much too strong.
 - About cards, combos and sometimes simply about losing to them.
 " Two mana for that? This card is broken.
@@ -740,6 +769,7 @@ Slang for the Words page. One block per word:
 ~ Goblin Guide; Monastery Swiftspear; Adeline, Resplendent Cathar
 
 # Control | Deck types
+* |control| decks, and |control| with, is |control
 = A slow deck that answers everything and wins late.
 - When describing decks with many counterspells, removal and board wipes.
 " I play control, this may take a while.
@@ -788,6 +818,7 @@ Slang for the Words page. One block per word:
 ~ Light-Paws, Emperor's Voice; Sram, Senior Edificer; Uril, the Miststalker; Swiftfoot Boots
 
 # Go wide | Deck types
++ goes wide
 = Winning with many small creatures. "Go tall" is the opposite.
 - When tokens fill the board. Board wipes are the answer to wide boards.
 " He goes wide, so save your wipe.
@@ -816,6 +847,7 @@ Slang for the Words page. One block per word:
 ~ Young Pyromancer; Guttersnipe; Archmage Emeritus; Talrand, Sky Summoner
 
 # Storm count | Deck types
++ storm deck
 = The number of spells cast this turn. A storm deck casts as many as possible and then wins with one.
 - Someone counts aloud: one, two, three. Then it is time to worry.
 " Storm count is seven, and I still have mana.
@@ -831,6 +863,7 @@ Slang for the Words page. One block per word:
 ~ Winter Orb; Smokestack; Trinisphere; Static Orb
 
 # Tax | Deck types
+* and |tax, that |tax
 = To make something cost more, or to make a player pay or suffer. "Commander tax" is the extra {2} for each time you cast your commander again.
 - For cards that ask "do you pay?" each time.
 " Do you pay the one?
@@ -839,6 +872,7 @@ Slang for the Words page. One block per word:
 ~ Rhystic Study; Smothering Tithe; Esper Sentinel; Ghostly Prison
 
 # Prison | Deck types
+* -
 = A deck that locks opponents out so they can hardly play, and wins slowly.
 - When nothing works anymore under several such cards.
 " With this lock on the board I cannot do anything.
@@ -919,6 +953,7 @@ Slang for the Words page. One block per word:
 ~ Urza's Mine; Urza's Power Plant; Urza's Tower; Karn Liberated
 
 # Mono-colored | Colors
++ mono-red, mono-green
 = A deck with only one color, such as mono-red.
 - When naming a deck. Its mana always works, but some problems cannot be solved in one color.
 " Mono-green, so no problem with lands.
@@ -940,6 +975,7 @@ Slang for the Words page. One block per word:
 ~ The Ur-Dragon; Kenrith, the Returned King; Chromanticore
 
 # Guild names | Colors
++ rakdos, gruul, golgari, dimir, azorius, selesnya, orzhov, boros, simic
 = Names for two-color pairs, from the city of Ravnica: Azorius is white-blue, Dimir blue-black, Rakdos black-red, Gruul red-green, Selesnya green-white, Orzhov white-black, Izzet blue-red, Golgari black-green, Boros red-white and Simic green-blue.
 - Always, instead of naming the two colors, also for cards that have nothing to do with Ravnica.
 " I am building a Golgari deck.
@@ -997,6 +1033,7 @@ Slang for the Words page. One block per word:
 & Upgrade, Bracket
 
 # Upgrade | Commander
+* -
 = To replace cards in a deck with better ones.
 - After the first games with a precon.
 " First upgrade: better lands.
@@ -1016,12 +1053,14 @@ Slang for the Words page. One block per word:
 & Voltron, Lethal
 
 # Pod | Commander
+* -
 = The group of players at one table. Also used for a draft group.
 - At stores and events.
 " Is there still a free seat in your pod?
 & LGS, Rule zero
 
 # Politics | Commander
+* -
 = Deals and arguments between players in a game with several people.
 - When someone offers not to attack, or asks for help against the strongest player.
 " If you destroy that, I will not attack you next turn.
@@ -1048,6 +1087,7 @@ Slang for the Words page. One block per word:
 & Salt, Kingmaking
 
 # Salt | Commander
+* salty
 = Being annoyed about a game or a card.
 - About cards and about people. EDHREC even asks players each year which cards make them most salty.
 " I am still salty about that game.
@@ -1076,6 +1116,7 @@ Slang for the Words page. One block per word:
 ~ Seal of Doom; Baleful Strix; No Mercy
 
 # Infinite | Commander
+* |infinite| mana, is |infinite, |infinite| combos, endless combo, endless mana
 = A loop that can be repeated as often as you like: infinite mana, damage, life or turns.
 - When announcing a combo. You must name a number, but it can be as high as you want.
 " That is infinite mana. Any responses?
@@ -1122,6 +1163,7 @@ Slang for the Words page. One block per word:
 & Sandbag, Lethal
 
 # Jam | At the table
+* just |jam
 = To play your important card without worrying about answers.
 - When waiting would make things worse.
 " I just jam it. Does anyone have something?
@@ -1174,6 +1216,7 @@ Slang for the Words page. One block per word:
 & Dead on board, Control, Board wipe
 
 # Grind | At the table
+* a |grind
 = A long game about small advantages and card trades. Also: to play many games or tournaments.
 - When both sides answer everything and the cards run out.
 " This matchup is a grind.
@@ -1194,6 +1237,7 @@ Slang for the Words page. One block per word:
 & Value, Tank
 
 # Tank | At the table
+* -
 = To think for a long time.
 - When a turn is complicated.
 " Sorry, I have to tank for a moment.
@@ -1201,6 +1245,7 @@ Slang for the Words page. One block per word:
 & Durdle
 
 # Gas | At the table
+* -
 = Good cards that do something. "Out of gas" means you have none left.
 - When talking about your hand after many turns.
 " I drew three cards, all gas.
@@ -1208,6 +1253,7 @@ Slang for the Words page. One block per word:
 & Grip, Mana flood, Topdeck
 
 # Grip | At the table
+* full grip
 = Your hand. "Full grip" means seven cards.
 - When asking how many cards someone holds.
 " Full grip and open mana, be careful.
@@ -1304,6 +1350,7 @@ Slang for the Words page. One block per word:
 & RTFC
 
 # Meta | Deckbuilding
+* our |meta
 = Short for metagame: the decks people currently play, in a format or in your group.
 - When choosing a deck or single cards.
 " In our meta everyone plays graveyards.
@@ -1311,6 +1358,7 @@ Slang for the Words page. One block per word:
 & Hate, Tech, Netdeck
 
 # Brew | Deckbuilding
+* -
 = Your own deck idea, or to build one.
 - As the opposite of copying a known deck.
 " Look at my newest brew.
@@ -1325,6 +1373,7 @@ Slang for the Words page. One block per word:
 & Brew, Meta
 
 # Cut | Deckbuilding
+* -
 = To take a card out of a deck.
 - When the deck has too many cards, which is always.
 " Help, I still have to cut five cards.
@@ -1332,6 +1381,7 @@ Slang for the Words page. One block per word:
 & The 99, Win more, Upgrade
 
 # Package | Deckbuilding
+* -
 = A small group of cards in a deck that belong together.
 - When planning a deck in parts.
 " I added a small artifact package.
@@ -1352,6 +1402,7 @@ Slang for the Words page. One block per word:
 & Singleton
 
 # Sideboard | Deckbuilding
++ sideboarding
 = Fifteen extra cards to change your deck between games of a match.
 - At tournaments with best of three. Commander has none.
 " After sideboarding I have six answers for that.
@@ -1359,6 +1410,7 @@ Slang for the Words page. One block per word:
 & Hate, Silver bullet, Mirror
 
 # Mirror | Deckbuilding
+* lost the |mirror, mirror match
 = A match between two nearly equal decks.
 - In tournament reports.
 " I lost the mirror because he went first.
@@ -1372,6 +1424,7 @@ Slang for the Words page. One block per word:
 & Jank, Win more
 
 # Limited | Draft
+* in |limited, in |drafts
 = Formats in which you build your deck from boosters you open there: draft and sealed. The opposite is constructed.
 - At prereleases and draft evenings.
 " The card is weak, but good in limited.
@@ -1405,6 +1458,7 @@ Slang for the Words page. One block per word:
 & Bomb, Snap keep
 
 # Filler | Draft
+* -
 = An average card that fills the last places in a draft deck.
 - When you have 20 good cards but need 23.
 " The last two cards are filler.
@@ -1412,6 +1466,7 @@ Slang for the Words page. One block per word:
 & Chaff, Limited
 
 # Card nicknames | Players and cards
+* -
 = Well-known cards with names of their own: Bob is [[Dark Confidant]], Tim [[Prodigal Sorcerer]], Gary [[Gray Merchant of Asphodel]], Steve [[Sakura-Tribe Elder]], Mom [[Mother of Runes]], Prime Time [[Primeval Titan]], Sad Robot [[Solemn Simulacrum]], Goyf [[Tarmogoyf]], Scooze [[Scavenging Ooze]] and E-Wit [[Eternal Witness]].
 - When experienced players talk about their decks. Just ask, nobody minds.
 " I chump with Steve and get a land.
@@ -1420,6 +1475,7 @@ Slang for the Words page. One block per word:
 ~ Dark Confidant; Gray Merchant of Asphodel; Sakura-Tribe Elder; Solemn Simulacrum
 
 # Player types | Players and cards
+* -
 = Names for what people enjoy in Magic. Timmy or Tammy loves big moments, Johnny or Jenny clever ideas, Spike winning. Vorthos loves the story and Melvin the rules design.
 - When describing yourself or explaining why a strange card exists.
 " I am a real Johnny, I just want the combo to work once.
@@ -1442,6 +1498,7 @@ Slang for the Words page. One block per word:
 & LGS, Jank
 
 # Proxy | Players and cards
++ proxies
 = A stand-in for a real card, for example a printout.
 - For expensive cards in casual rounds. Ask first. At official tournaments you may not bring your own.
 " Do you mind if I play a few proxies?
