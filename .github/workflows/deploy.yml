@@ -1,0 +1,25 @@
+name: Update card data and publish
+on:
+  push: {branches: [main]}
+  schedule: [{cron: "40 10 * * *"}]   # daily, after MTGJSON has published
+  workflow_dispatch:
+permissions: {contents: read, pages: write, id-token: write, actions: write}
+concurrency: {group: pages, cancel-in-progress: false}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python scripts/fetch.py cache
+      - run: mkdir -p site && cp app/* site/ && python scripts/build.py cache site
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - id: d
+        uses: actions/deploy-pages@v4
+      # GitHub pauses schedules of public repositories after 60 days without commits
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/enable"
+        env: {GH_TOKEN: "${{ github.token }}"}
