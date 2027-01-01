@@ -9,6 +9,7 @@ DECKTYPES={"Commander Deck","Challenger Deck","Pioneer Challenger Deck","World C
 AP=json.load(gzip.open(f"{C}/AllPrintings.json.gz")); DATE=AP["meta"]["date"]; D=AP["data"]
 PR=json.load(gzip.open(f"{C}/AllPricesToday.json.gz"))["data"]
 roles={r:set(v) for r,v in json.load(open(f"{C}/roles.json")).items()}; roles["lands"]=set(json.load(open(f"{C}/lands.json")))
+UUID=re.compile(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}").fullmatch  # ids become part of addresses, so check them
 def price(uuid):
     p=PR.get(uuid,{}).get("paper",{}); o=[]
     for shop in("cardmarket","tcgplayer"):
@@ -25,7 +26,7 @@ def kind(c):
 # --- collect printings (one per Scryfall id) grouped by oracle card
 G={}
 for code,S in D.items():
-    if S["type"] in("memorabilia","token","minigame"): pass
+    assert re.fullmatch(r"[A-Z0-9_]{2,10}",code) and re.fullmatch(r"\d{4}-\d\d-\d\d",S["releaseDate"]),code
     for c in S["cards"]:
         i=c["identifiers"]; o=i.get("scryfallOracleId"); sid=i.get("scryfallId")
         if not o or not sid or c.get("isRebalanced"): continue
@@ -54,6 +55,7 @@ for o,P in G.items():
     leg=sum(1<<i for i,f in enumerate(FM) if L[f] in("Legal","Restricted")); ban=sum(1<<i for i,f in enumerate(FM) if L[f]=="Banned")
     paper=any("paper" in f[0]["availability"] for f in P.values())
     odd=not paper or c["layout"] in("planar","scheme","vanguard") or any(f[0].get("isOversized") for f in P.values()) and not leg|ban or c["type"].startswith(("Card","Token","Dungeon","Emblem"))
+    assert UUID(o) and all(map(UUID,P)),name
     k=o[:8]; assert k not in usedkeys,(name,usedkeys.get(k)); usedkeys[k]=name
     gc=next((f[0].get("gameChangerCategory") or "yes" for f in P.values() if f[0].get("isGameChanger")),"")
     kws=sorted({x.capitalize() for f in F for x in f.get("keywords",[])})
@@ -61,7 +63,7 @@ for o,P in G.items():
     cmdr=any(f[0].get("leadershipSkills",{}).get("commander") for f in P.values())
     rank=min((f[0]["edhrecRank"] for f in P.values() if f[0].get("edhrecRank")),default=0)
     cards.append(dict(k=k,o=o,n=name,f=faces,r=rank,l=leg,b=ban,ci=ci,i=sid,bk=int(c["layout"] in TWO and len(F)>1),
-        fl=(1 if odd else 0)|(2 if c.get("isReserved") else 0)|(4 if cmdr and leg&1 else 0),gc=gc,
+        fl=(1 if odd else 0)|(2 if c.get("isReserved") else 0)|(4 if cmdr and leg&1 else 0)|(8 if c["layout"] in("split","aftermath") else 0),gc=gc,
         ro=sum(1<<i for i,r in enumerate(ROLES) if o in roles[r]),kw=sum(1<<i for i,x in enumerate(KW) if x in kws)))
     ill={};pr=[]
     for s,f in sorted(P.items(),key=lambda x:(pdate(x[1][0]),x[1][0]["number"]),reverse=True):

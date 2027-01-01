@@ -10,7 +10,8 @@ const PREVIEW=window.MTGL_PREVIEW; // sid -> "pack:index" when card images canno
 // seen, fav: card key -> time. pick: card key -> Scryfall id of the chosen printing. ctx: the running lesson.
 let seen=load('seen',{}),fav=load('fav',{}),pick=load('print',{}),fmt=load('fmt',[]),rec=load('recent',[]);
 let ctx=load('ctx',null);if(ctx)ctx.q=load('queue','').split(' ').filter(Boolean);
-let V={},C=[],by={},AS=[],M=null,KW=[];
+const map=()=>Object.create(null); // no inherited names, so an address like #card-constructor finds nothing
+let V={},C=[],by=map(),AS=[],M=null,KW=[];
 let col=[],typ='',srt='pop',rar='',onlyNew=false,timer,tx=null;
 const saveQ=()=>{save('queue',ctx.q.join(' '));saveP()},saveP=()=>save('ctx',{cat:ctx.cat,rnd:ctx.rnd,p:ctx.p});
 const FM=['commander','modern','standard','pauper','pioneer','legacy','vintage'],cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -24,13 +25,13 @@ const N=x=>x.toLocaleString('en');
 const json=(p,o)=>fetch(p,o).then(r=>{if(!r.ok)throw Object.assign(new Error(p),{status:r.status});return r.json()});
 // a file of an older data version is gone after the daily update: reload once to pick up the new one
 const data=p=>json(`data/${V.v}/${p}.json`).catch(async x=>{if(x.status===404&&!PREVIEW){const n=await json('data/version.json',{cache:'no-cache'}).catch(()=>V);if(n.v!==V.v)location.reload()}throw x});
-const memo=f=>{const m={};return k=>m[k]??=f(k).catch(x=>{delete m[k];throw x})};
+const memo=f=>{const m=map();return k=>m[k]??=f(k).catch(x=>{delete m[k];throw x})};
 const shard=memo(n=>data('d'+n)),year=memo(y=>data('y'+y));
 const detail=k=>shard(parseInt(k.slice(0,4),16)%V.shards).then(s=>s[k]||{p:[],r:[]});
-const SR={}; // set code -> rows [card key, number, rarity, sid]
+const SR=map(); // set code -> rows [card key, number, rarity, sid]
 const openSet=async code=>{if(SR[code])return;const s=AS.find(x=>x[0]===code);if(!s)return;const r=(await year(s[2].slice(0,4)))[code].filter(r=>by[r[0]]);r.by=Object.fromEntries(r.map(x=>[x[0],x]));SR[code]=r};
 
-let DK=[],DI={};const DL={}; // DK rows: [id, name, date, type, commander, web page]; DL: id -> {c,m,s} lists of [card key, count]
+let DK=[],DI=map();const DL=map(); // DK rows: [id, name, date, type, commander, web page]; DL: id -> {c,m,s} lists of [card key, count]
 const openDeck=async id=>{if(DL[id]||DI[id]==null)return;DL[id]=(await data('l'+DI[id]%V.deckfiles))[id]};
 const deckOf=id=>id?.startsWith('deck-')?id.slice(5):'',deckRow=id=>DK[DI[id]];
 const deckCards=id=>[...new Set(['c','m','s'].flatMap(z=>(DL[id]?.[z]||[]).map(x=>x[0])))].map(k=>by[k]).filter(Boolean);
@@ -47,7 +48,7 @@ const G=[['Everything',[['all','All cards',()=>true],['new','Not seen yet',c=>!s
 ['Role in the deck',[['ramp','Ramp',role(0)],['draw','Card draw',role(1)],['removal','Removal',role(2)],['wipes','Board wipes',role(3)],['counter','Counterspells',role(4)],['tutor','Tutors',role(5)],['protect','Protection',role(6)],['recur','Recursion',role(7)],['lands','Dual, fetch and triome lands',role(8)]]],
 ['By format',[['s-mod','Popular in Modern',top('modern',200)],['s-std','Popular in Standard',top('standard',200)],['s-pau','Popular in Pauper',top('pauper',200)],['banned','Banned cards',c=>fmt.length?fmt.some(f=>c.b>>FM.indexOf(f)&1):c.b,'In at least one format'],['reserved','Reserved List',c=>c.fl&2]]],
 ['Keywords',[]]];
-const cats=Object.fromEntries(G.flatMap(g=>g[1]).map(c=>[c[0],c]));cats.fav=['fav','My collection',c=>fav[c.k]];cats.find=['find','Search',()=>true];
+const cats=Object.assign(map(),Object.fromEntries(G.flatMap(g=>g[1]).map(c=>[c[0],c])));cats.fav=['fav','My collection',c=>fav[c.k]];cats.find=['find','Search',()=>true];
 const setOf=id=>id?.startsWith('set-')?id.slice(4):'';
 const cname=id=>{const k=setOf(id),d=deckOf(id);if(d)return deckRow(d)?.[1]||'Deck';return k?AS.find(s=>s[0]===k)?.[1]||k:cats[id]?.[1]||'All cards'};
 const okF=c=>!fmt.length||fmt.some(f=>inF(c,f));
@@ -73,6 +74,7 @@ const when=d=>new Date(d+'T00:00').toLocaleDateString('en',{day:'numeric',month:
 const mana=s=>e(s).replace(/\{([^}]+)\}/g,(_,x)=>`<span class="m m${/^[WUBRG]$/.test(x)?x:''}">${x}</span>`);
 const chips=()=>`<div class="row chips" role="group" aria-label="Formats">${FM.map(f=>`<button data-f="${f}" aria-pressed="${fmt.includes(f)}">${cap(f)}</button>`).join('')}</div>`;
 const thumb=(c,cat)=>`<button class="th" data-card="${c.k}" aria-label="${e(c.n)}${seen[c.k]?', seen':''}${fav[c.k]?', favorite':''}">${im(sidOf(c,cat),c.n)}${seen[c.k]?`<i class="s">${I.k}</i>`:''}${fav[c.k]?`<i class="f">${I.h}</i>`:''}</button>`;
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,'-').replace(/æ/g,'ae').trim();
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 const day=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
@@ -115,8 +117,8 @@ let sg='main',sq='',yo=new Set(),pos={};
 const prog=code=>M?M[code].reduce((a,i)=>a+!!seen[C[i].k],0):0;
 const srow=s=>{const n=prog(s[0]);return `<button class="srow" data-go="cat-set-${e(s[0])}"><span class="code">${e(s[0])}</span><span><b>${e(s[1])}</b><small>${s[2]>day()?'Out ':''}${when(s[2])}</small>${n?`<span class="bar"><i style="width:${n/s[3]*100}%"></i></span>`:''}</span><small>${n?`${n} of ${s[3]} seen`:`${s[3]} ${s[3]===1?'card':'cards'}`}</small></button>`};
 const block=(t,l)=>l.length?`<h2 style="margin:26px 0 6px">${t}</h2>${l.map(srow).join('')}`:'';
-const findSets=t=>AS.filter(s=>s[1].toLowerCase().includes(t)||s[0].toLowerCase()===t||s[2].startsWith(t)).sort((a,b)=>(b[0].toLowerCase()===t)-(a[0].toLowerCase()===t)||(grp(a)==='side')-(grp(b)==='side'));
-function setList(){const t=sq.trim().toLowerCase(),o=$('#sl');
+const findSets=t=>AS.filter(s=>plain(s[1]).includes(t)||s[0].toLowerCase()===t||s[2].startsWith(t)).sort((a,b)=>(b[0].toLowerCase()===t)-(a[0].toLowerCase()===t)||(grp(a)==='side')-(grp(b)==='side'));
+function setList(){const t=plain(sq),o=$('#sl');
 if(t){const l=findSets(t);o.innerHTML=l.length?`<p style="margin-top:14px"><small>${l.length} sets found, all types</small></p>${l.slice(0,60).map(srow).join('')}${l.length>60?'<p><small>Showing the first 60. Type more to narrow it down.</small></p>':''}`:'<p style="margin-top:14px">No set matches. Try a name, a set code or a year.</p>';return}
 const l=AS.filter(s=>grp(s)===sg),d=day(),up=l.filter(s=>s[2]>d).reverse(),out=l.filter(s=>s[2]<=d),yrs=[...new Set(out.map(s=>s[2].slice(0,4)))];
 o.innerHTML=block('Recently learned',rec.map(k=>AS.find(s=>s[0]===k)).filter(Boolean))+block('Upcoming',up)+block('Newest',out.slice(0,5))+`<h2 style="margin:26px 0 6px">By year</h2>`+yrs.map(y=>{const m=out.filter(s=>s[2].startsWith(y));return `<details class="yr" data-y="${y}" ${yo.has(y)?'open':''}><summary>${y}<small>${m.length} ${m.length===1?'set':'sets'}</small></summary>${m.map(srow).join('')}</details>`}).join('');
@@ -153,17 +155,17 @@ v.innerHTML=`<section class="w">${b?`<button id="dback" style="margin-bottom:16p
 <div class="row"><button class="main" id="ord">Learn this deck</button><button id="shu">Shuffle</button>${d[5]?`<a href="${e(d[5])}">${d[5].includes('mtg.wiki')?'Deck on MTG Wiki':'Deck at Wizards of the Coast'}</a>`:''}</div>
 ${g.map(([t,x])=>`<h2 style="margin-top:26px">${t} <small style="font:400 15px Figtree,sans-serif">${x.reduce((a,y)=>a+y.n,0)}</small></h2><div class="grid">${x.map(y=>thumb(y.c).replace('</button>',y.n>1?`<em>${y.n}×</em></button>`:'</button>')).join('')}</div>`).join('')}</section>`;
 $('#ord').onclick=()=>start('deck-'+id,false,null,l);$('#shu').onclick=()=>start('deck-'+id,true,null,l);if(b)$('#dback').onclick=()=>go('card-'+from.k);v.onclickCard=k=>start('deck-'+id,false,k,l)}
-let ft;
-function find(){const q=qi.value.trim().toLowerCase();let l=[];
-if(q)l=C.filter(c=>(c.h??=(c.n+' '+c.f.map(f=>f[2]+' '+f[3]).join(' ')).toLowerCase()).includes(q)).map(c=>{const n=c.n.toLowerCase();return[n===q?0:n.startsWith(q)?1:n.includes(q)?2:3,c]}).sort((a,b)=>(a[1].fl&1)-(b[1].fl&1)||a[0]-b[0]).map(x=>x[1]);
-const s=q.length>2?findSets(q).slice(0,3):[];delete shown['#find'];grid('find',l,s.length?`<div style="margin:12px 0">${s.map(srow).join('')}</div>`:q?'':'<p style="margin-top:8px">Type a name, rules text, card type or set.</p>')}
+let ft,lastQ='';
+function find(){const q=plain(qi.value);let l=[];
+if(q)l=C.filter(c=>(c.h??=plain(c.n+' '+c.f.map(f=>f[2]+' '+f[3]).join(' '))).includes(q)).map(c=>{const n=plain(c.n);return[n===q?0:n.startsWith(q)?1:n.includes(q)?2:3,c]}).sort((a,b)=>(a[1].fl&1)-(b[1].fl&1)||a[0]-b[0]).map(x=>x[1]);
+const s=q.length>2?findSets(q).slice(0,3):[];if(q!==lastQ)delete shown['#find'];lastQ=q;grid('find',l,s.length?`<div style="margin:12px 0">${s.map(srow).join('')}</div>`:q?'':'<p style="margin-top:8px">Type a name, rules text, card type or set.</p>')}
 
 // ---------- learning view ----------
 let fresh=false,from=null,dkAll=false; // from: the card and lesson a deck was opened from
 let ptOpen=false,cbAll=false,asof='',jump=false,last='',backY=null,tok=0;
 function card(c,d){const k0=ctx.q[ctx.p],det=k0!==c.k,home=by[k0]||c,sid=sidOf(c,ctx.cat);let at=d.p.findIndex(p=>p[5]===sid);if(at<0)at=Math.max(0,d.p.findIndex(p=>p[5]===c.i));
-const P=d.p[at]||['','','','','',sid,0,0,[null,null,null,null],c.bk,''],E=P[8],S=AS.find(s=>s[0]===P[0]),sn0=S?.[1]||P[0],y=P[2].slice(0,4),cb=d.c||[],dk=(d.d||[]).map(i=>DK[i]),ch=d.p.filter(p=>p[8][0]!=null&&p[2]<=day()).sort((a,b)=>a[8][0]-b[8][0])[0];
-const leg=FM.filter((f,i)=>c.l>>i&1),ban=FM.filter((f,i)=>c.b>>i&1),en=encodeURIComponent,slug=c.f[0][0].normalize('NFD').replace(/[^\w\s-]/g,'').trim().toLowerCase().replace(/\s+/g,'-');
+const P=d.p[at]||['','','','','',sid,0,0,[null,null,null,null],c.bk,''],E=P[8],S=AS.find(s=>s[0]===P[0]),sn0=S?.[1]||P[0],y=e(P[2].slice(0,4)),cb=d.c||[],dk=(d.d||[]).map(i=>DK[i]),ch=d.p.filter(p=>p[8][0]!=null&&p[2]<=day()).sort((a,b)=>a[8][0]-b[8][0])[0];
+const leg=FM.filter((f,i)=>c.l>>i&1),ban=FM.filter((f,i)=>c.b>>i&1),en=encodeURIComponent;
 v.innerHTML=`<div class="mat"><div class="w"><div class="top"><button data-go="${ctx.cat==='find'||deckOf(ctx.cat)?ctx.cat:'cat-'+ctx.cat}">${e(cname(ctx.cat))}, ${N(ctx.p+1)} of ${N(ctx.q.length)}</button>${det?`<button class="main" data-go="card-${home.k}">Back to ${e(home.n)}</button>`:`<div class="seg" role="group" aria-label="Order"><button id="o0" aria-pressed="${!ctx.rnd}">In order</button><button id="o1" aria-pressed="${ctx.rnd}">Shuffle</button></div>`}</div>
 <div class="stage"><button class="arrow" id="pv" aria-label="Previous card" ${ctx.p?'':'disabled'}>${I.l}</button><div class="pic">${im(P[5],c.n,{id:'im',now:1,label:1,size:'display'})}${P[9]?'<button id="fl" style="width:100%;margin-top:10px">Turn over</button>':''}</div><button class="arrow" id="nx" aria-label="Next card" ${ctx.p<ctx.q.length-1?'':'disabled'}>${I.r}</button></div>
 ${P[0]?`<div style="text-align:center;padding-bottom:18px"><button id="pt" aria-expanded="${ptOpen}">Printing: ${e(sn0)}, ${y}</button></div>
@@ -173,8 +175,8 @@ ${c.f.map(f=>`<div>${c.f.length>1?`<h3>${e(f[0])}</h3>`:''}<p><b>${e(f[2])}</b> 
 <div class="row">${c.gc?`<span class="tag gc">Game changer${{advantage:': resource advantage',fastmana:': fast mana',combo:': combo piece',tutor:': tutor'}[c.gc]||''}</span>`:''}${ROLE.map((r,i)=>c.ro>>i&1?`<span class="tag">${r}</span>`:'').join('')}${c.fl&2?'<span class="tag">Reserved List</span>':''}</div>
 ${P[0]?`<div class="price"><b>${eur(E[0])||(E[1]!=null?eur(E[1]):'No euro price')}</b><span>${[E[0]!=null&&E[1]!=null&&'Foil '+eur(E[1]),E[0]==null&&E[1]!=null&&'Foil only',(E[2]??E[3])!=null&&usd(E[2]??E[3])].filter(Boolean).join(', ')}</span>${ch&&ch!==P&&ch[8][0]<(E[0]??1e9)?`<span>Cheapest printing: ${eur(ch[8][0])} (${e(AS.find(s=>s[0]===ch[0])?.[1]||ch[0])}, ${ch[2].slice(0,4)})</span>`:''}<small>${e(sn0)}, as of ${when(asof)}</small></div>`:'<p>The details of this card could not be loaded. Check your connection and open the card again.</p>'}
 <p><small id="sn"></small></p>
-<h2 style="margin-top:26px">Combos</h2>${cb.length?cb.map((k,n)=>`<div class="combo" ${n>2&&!cbAll?'hidden':''}><div class="parts">${[...new Set(k[1])].map(o=>by[o]).map(x=>!x||x===c?'':`<button data-jump="${x.k}">${im(sidOf(x),x.n)}${e(x.n)}</button>`).join('')}</div>${k[2].length?`<p>Also needs: ${k[2].map(mana).join(', ')}</p>`:''}<p><b>Result:</b> ${k[3].map(e).join(', ')}</p><details><summary>How it works</summary>${k[5]?`<p style="margin-bottom:8px">Setup: ${mana(k[5])}</p>`:''}<p>${mana(k[4])}</p></details></div>`).join('')+(cb.length>3&&!cbAll?`<button id="cm">Show ${cb.length-3} more</button>`:'')+`<p><a href="https://commanderspellbook.com/search/?q=${en(`card="${c.f[0][0]}"`)}">All combos on Commander Spellbook</a></p>`:'<p>No popular Commander combo with this card.</p>'}
-<h2 style="margin-top:26px">Decks</h2>${dk.length?`<p>In ${dk.length} official ${dk.length===1?'deck':'decks'}${dk.length>1?', most recent first':''}. Tap one to see its cards.</p><div>${dk.slice(0,dkAll?1e9:8).map(x=>`<button class="drow" data-deck="${x[0]}"><span><b>${e(x[1])}</b><small>${e(x[3])}, ${x[2].slice(0,4)}${x[4]?`, led by ${e(x[4])}`:''}</small></span>${I.r}</button>`).join('')}</div>${dk.length>8&&!dkAll?`<button id="dm">Show all ${dk.length} decks</button>`:''}`:'<p>Not in any official preconstructed deck.</p>'}${leg.includes('commander')?`<p><a href="https://edhrec.com/cards/${slug}">See Commander decks on EDHREC</a></p>`:''}
+<h2 style="margin-top:26px">Combos</h2>${cb.length?cb.map((k,n)=>`<div class="combo" ${n>2&&!cbAll?'hidden':''}><div class="parts">${[...new Set(k[1])].map(o=>by[o]).map(x=>!x||x===c?'':`<button data-jump="${x.k}">${im(sidOf(x),x.n)}${e(x.n)}</button>`).join('')}</div>${k[2].length?`<p>Also needs: ${k[2].map(mana).join(', ')}</p>`:''}<p><b>Result:</b> ${k[3].map(mana).join(', ')}</p><details><summary>How it works</summary>${k[5]?`<p style="margin-bottom:8px">Setup: ${mana(k[5])}</p>`:''}<p>${mana(k[4])}</p></details></div>`).join('')+(cb.length>3&&!cbAll?`<button id="cm">Show ${cb.length-3} more</button>`:'')+`<p><a href="https://commanderspellbook.com/search/?q=${en(`card="${c.f[0][0]}"`)}">All combos on Commander Spellbook</a></p>`:'<p>No popular Commander combo with this card.</p>'}
+<h2 style="margin-top:26px">Decks</h2>${dk.length?`<p>In ${dk.length} official ${dk.length===1?'deck':'decks'}${dk.length>1?', most recent first':''}. Tap one to see its cards.</p><div>${dk.slice(0,dkAll?1e9:8).map(x=>`<button class="drow" data-deck="${x[0]}"><span><b>${e(x[1])}</b><small>${e(x[3])}, ${x[2].slice(0,4)}${x[4]?`, led by ${e(x[4])}`:''}</small></span>${I.r}</button>`).join('')}</div>${dk.length>8&&!dkAll?`<button id="dm">Show all ${dk.length} decks</button>`:''}`:'<p>Not in any official preconstructed deck.</p>'}${leg.includes('commander')?`<p><a href="https://edhrec.com/route/?cc=${en(c.fl&8?c.n:c.f[0][0])}">See Commander decks on EDHREC</a></p>`:''}
 <h2 style="margin-top:26px">Details</h2><p>Legal in: ${leg.map(cap).join(', ')||'none of the listed formats'}${ban.length?`. Banned in: ${ban.map(cap).join(', ')}`:''}</p><p>${c.r?`Commander popularity rank ${N(c.r)}. `:''}${P[0]?`${e(sn0)} #${e(P[1])}, ${RAR[P[3]]||''}${P[4]?', illustrated by '+e(P[4]):''}. <a href="https://scryfall.com/card/${en(P[0].toLowerCase())}/${en(P[1])}">Open on Scryfall</a>`:''}</p>
 ${d.r.length?`<details><summary>Official rulings (${d.r.length})</summary><ul>${d.r.map(r=>`<li>${mana(r[1])}</li>`).join('')}</ul></details>`:''}</div></section>`;
 const sn=()=>{const s=$('#sn');if(!s)return;s.innerHTML=seen[c.k]?'Seen. <a href="#" id="un">Mark as unseen</a>':'Counts as seen after two seconds.';const u=$('#un');if(u)u.onclick=ev=>{ev.preventDefault();delete seen[c.k];save('seen',seen);s.textContent='Marked as unseen.'}};sn();
@@ -199,7 +201,7 @@ if(pr.length<=5)return[...new Set([at,...pr.keys()])].map(i=>[pr[i],i,i===at?'Se
 [[n[0],'Newest'],[ch,'Cheapest'],[n.at(-1),'Oldest'],[bl,'Borderless']].forEach(([i,b])=>{if(i!=null&&!m.has(i))m.set(i,b)});return[...m].map(([i,b])=>[pr[i],i,b])}
 function all(c,d,cur){const D=$('#dl'),A={q:'',k:null,s:'new',g:true},nm=Object.fromEntries(AS.map(s=>[s[0],s[1]]));
 D.innerHTML=`<div class="dg" id="dg"><div class="sbar"><div class="sline"><input class="sf" id="dq" type="search" placeholder="Set, year or artist" aria-label="Search printings of ${e(c.n)}" autocomplete="off"><button class="fbtn" id="dfb" aria-expanded="false">Filter</button><button id="dx" autofocus>Close</button></div></div><h2 style="margin-top:8px">${e(c.n)}</h2><small id="dc"></small><div id="dr"></div></div><div class="scrim"></div><div class="ff"><h2>Filter and sort</h2><div class="row chips">${KIND.map((k,i)=>d.p.some(p=>p[6]===i)?`<button data-k="${i}" aria-pressed="false">${k}</button>`:'').join('')}</div><select id="ds" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="eur">Cheapest first</option></select><button id="dgr" aria-pressed="true">Each artwork once</button><button class="fdone main" id="dok">Show</button></div>`;
-const draw=()=>{const t=A.q.trim().toLowerCase();let l=d.p.map((p,n)=>({p,n})).filter(({p})=>(A.k==null||p[6]===A.k)&&(!t||[nm[p[0]],p[2],p[4],p[0],p[10]].join(' ').toLowerCase().includes(t)));
+const draw=()=>{const t=plain(A.q);let l=d.p.map((p,n)=>({p,n})).filter(({p})=>(A.k==null||p[6]===A.k)&&(!t||plain([nm[p[0]],p[2],p[4],p[0],p[10]].join(' ')).includes(t)));
 if(A.s==='old')l.reverse();if(A.s==='eur')l.sort((a,b)=>(a.p[8][0]??1e9)-(b.p[8][0]??1e9));const tot=l.length,cnt={};
 if(A.g){const m=new Map();l.forEach(x=>{const g=x.p[7];cnt[g]=(cnt[g]||0)+1;if(!m.has(g)||x.n===cur)m.set(g,x)});l=[...m.values()]}
 $('#dc').textContent=A.g?`${l.length} artworks, ${tot} printings`:`${tot} printings`;

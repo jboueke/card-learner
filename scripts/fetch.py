@@ -33,7 +33,8 @@ if not os.path.exists(f"{C}/roles.json"):
     for role in("ramp","draw","removal","sweeper","counterspell","tutor","protection","recursion"):
         ids=[];u="https://api.scryfall.com/cards/search?"+urllib.parse.urlencode({"q":f"otag:{role}","unique":"cards"})
         while u:
-            r=get(u);ids+=[c["oracle_id"] for c in r["data"] if "oracle_id" in c];u=r.get("next_page");time.sleep(.6)
+            r=get(u);ids+=[c["oracle_id"] for c in r["data"] if "oracle_id" in c];u=r.get("next_page");assert not u or u.startswith("https://api.scryfall.com/"),u
+            time.sleep(.6)
         if not ids: raise SystemExit(f"no cards for {role}")
         R[role]=ids;print(role,len(ids),flush=True)
     store("roles.json",R)

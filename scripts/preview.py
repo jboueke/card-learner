@@ -20,7 +20,8 @@ for i in range(0,len(B),n): json.dump(B[i:i+n],open(f"{O}/packs/p{i//n}.json","w
 open(O+"/preview.js","w").write("window.MTGL_PREVIEW="+json.dumps({s+("b" if b else ""):f"{i//n}:{i%n}" for i,(s,b) in enumerate(ids)})+"\n")
 shutil.copytree(d,O+"/data/x");V["v"]="x";json.dump(V,open(O+"/data/version.json","w"))
 for f in("app.js","style.css"): shutil.copy(f"{S}/{f}",O)
+shutil.copytree(f"{S}/fonts",O+"/fonts")
 h=open(f"{S}/index.html").read().replace('<script src="app.js">','<script src="preview.js"></script><script src="app.js">').replace('<title>Card learner</title>','<title>Card learner</title>\n<meta name="claude:search" content="App for learning Magic: The Gathering cards. Pick a category, set or format, browse cards as thumbnails, then step through large cards with rules text, printings, prices, combos and decks. Tracks seen cards and favorites. Wine-red playmat look. Also: MTG flashcards, card trainer.">')
 import re
-h=re.sub(r'<link rel="(manifest|icon|apple-touch-icon)"[^>]*>','',h).replace(",viewport-fit=cover","")
+h=re.sub(r'<meta http-equiv="Content-Security[^>]*>\n',"",h);h=re.sub(r'<link rel="(manifest|icon|apple-touch-icon)"[^>]*>','',h).replace(",viewport-fit=cover","")
 open(O+"/index.html","w").write(h);print(len(ids),"pictures")

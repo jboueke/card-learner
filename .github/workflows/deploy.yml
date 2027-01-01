@@ -3,27 +3,36 @@ on:
   push: {branches: [main]}
   schedule: [{cron: "40 10 * * *"}]   # daily, after MTGJSON has published
   workflow_dispatch:
-permissions: {contents: read, pages: write, id-token: write, actions: write}
+permissions: {}   # each job gets only what it needs
 concurrency: {group: pages, cancel-in-progress: false}
+# actions are pinned to exact commits, so a moved tag cannot change what runs here
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions: {contents: read}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803   # v6
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1   # v6
         with: {python-version: "3.12"}
       - run: python scripts/fetch.py cache
-      - run: mkdir -p site && cp app/* site/ && python scripts/build.py cache site
-      - uses: actions/upload-pages-artifact@v3
+      - run: mkdir -p site && cp -r app/* site/ && python scripts/build.py cache site
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b   # v4
         with: {path: site}
   publish:
     needs: build
     runs-on: ubuntu-latest
+    permissions: {pages: write, id-token: write}
     environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
     steps:
       - id: d
-        uses: actions/deploy-pages@v4
-      # GitHub pauses schedules of public repositories after 60 days without commits
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e   # v4
+  # GitHub pauses schedules of public repositories after 60 days without commits
+  keep-alive:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions: {actions: write}
+    steps:
       - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/enable"
         env: {GH_TOKEN: "${{ github.token }}"}
