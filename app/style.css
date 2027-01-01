@@ -57,7 +57,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 .tag{display:inline-block;padding:3px 11px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:14px}
 .gc{background:var(--act);color:var(--on)}
 .combo{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
-.parts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.parts{display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px}
 .parts button{width:104px;padding:0 0 4px;border:0;background:none;font-size:14px;line-height:1.25;text-align:left;color:var(--act)}
 .parts img{margin-bottom:6px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
@@ -121,3 +121,4 @@ textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;color:i
 .drow{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-weight:500;border-width:0 0 1px;border-radius:0;padding:10px 4px}
 .drow:hover{background:var(--panel)}.drow b{display:block;font-weight:600;color:var(--act)}.drow svg{flex:none;color:var(--soft)}
 .th em{position:absolute;top:6px;right:6px;padding:1px 8px;border-radius:10px;background:var(--mat);color:#fff;font:700 14px/1.5 Figtree,sans-serif;box-shadow:0 0 0 2px #fff}
+.tl{border:0;background:none;color:var(--act);font-size:14px;padding:8px;text-decoration:underline}
