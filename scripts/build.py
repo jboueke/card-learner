@@ -1,5 +1,7 @@
 """Turn cache/ into the static data the app reads: site/data/version.json and site/data/<version>/..."""
 import json,gzip,tarfile,sys,os,re,shutil,collections,datetime
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import words
 C=sys.argv[1] if len(sys.argv)>1 else "cache"; SITE=sys.argv[2] if len(sys.argv)>2 else "site"
 SHARDS=int(os.environ.get("SHARDS","128")); COMBOS_PER_CARD=6; DECKFILES=16
 FM=("commander","modern","standard","pauper","pioneer","legacy","vintage")
@@ -64,7 +66,7 @@ for o,P in G.items():
     rank=min((f[0]["edhrecRank"] for f in P.values() if f[0].get("edhrecRank")),default=0)
     cards.append(dict(k=k,o=o,n=name,f=faces,r=rank,l=leg,b=ban,ci=ci,i=sid,bk=int(c["layout"] in TWO and len(F)>1),
         fl=(1 if odd else 0)|(2 if c.get("isReserved") else 0)|(4 if cmdr and leg&1 else 0)|(8 if c["layout"] in("split","aftermath") else 0),gc=gc,
-        ro=sum(1<<i for i,r in enumerate(ROLES) if o in roles[r]),kw=sum(1<<i for i,x in enumerate(KW) if x in kws)))
+        ks=kws,ro=sum(1<<i for i,r in enumerate(ROLES) if o in roles[r]),kw=sum(1<<i for i,x in enumerate(KW) if x in kws)))
     ill={};pr=[]
     for s,f in sorted(P.items(),key=lambda x:(pdate(x[1][0]),x[1][0]["number"]),reverse=True):
         x=f[0];g=ill.setdefault(x["identifiers"].get("scryfallIllustrationId") or s,len(ill))
@@ -125,6 +127,10 @@ for code,S in D.items():
     members[code]=[r[0] for r in rows]; years.setdefault(y,{})[code]=rows
 sets.sort(key=lambda s:(s[2],s[0]),reverse=True)
 idx={c["k"]:i for i,c in enumerate(cards)}
+# --- keywords and slang, see content/
+WORDS,KC=words.build(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","content"),json.load(open(f"{C}/Keywords.json"))["data"],cards,name2)
+for i,c in enumerate(cards):
+    if c["w"]: sh(c["k"])["w"]=c["w"]
 # --- write
 ver=DATE.replace("-","")+"-"+datetime.datetime.now(datetime.timezone.utc).strftime("%H%M%S")
 out=f"{SITE}/data/{ver}"; shutil.rmtree(f"{SITE}/data",ignore_errors=True); os.makedirs(out)
@@ -133,8 +139,9 @@ F=["k","n","f","r","l","b","ci","i","bk","fl","gc","ro","kw","nc"]
 w("cards",{"fields":F,"cards":[[c[f] for f in F] for c in cards]}); w("sets",sets); w("members",{s:[idx[k] for k in v] for s,v in members.items()})
 for y,v in years.items(): w("y"+y,v)
 for i,s in enumerate(shards): w(f"d{i}",s)
+w("words",WORDS); w("kwcards",KC)
 w("decks",[d[:6] for d in DK])
 for i in range(DECKFILES): w(f"l{i}",{d[0]:d[6] for d in DK[i::DECKFILES]})
 json.dump({"v":ver,"date":DATE,"cards":len(cards),"shards":SHARDS,"deckfiles":DECKFILES,"decks":nd,"kw":KW},open(f"{SITE}/data/version.json","w"))
 assert len(cards)>30000 and len(sets)>600 and kept>5000 and nd>500,"data looks incomplete"
-print(ver,"cards",len(cards),"regular",sum(not c["fl"]&1 for c in cards),"prints",sum(len(x["p"]) for s in shards for x in s.values()),"combos",kept,"decks",nd,"sets",len(sets),"gc",sum(bool(c["gc"]) for c in cards))
+print(ver,"cards",len(cards),"regular",sum(not c["fl"]&1 for c in cards),"prints",sum(len(x["p"]) for s in shards for x in s.values()),"words",len(WORDS["k"]),len(WORDS["s"]),"combos",kept,"decks",nd,"sets",len(sets),"gc",sum(bool(c["gc"]) for c in cards))

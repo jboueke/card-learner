@@ -20,7 +20,7 @@ def dl(name,base="https://mtgjson.com/api/v5/"):
         while b:=r.read(1<<20): f.write(b)
     os.replace(p+".part",p)
 def store(name,x): json.dump(x,open(f"{C}/{name}.part","w")); os.replace(f"{C}/{name}.part",f"{C}/{name}")
-for n in("AllPrintings.json.gz","AllPricesToday.json.gz","AllDeckFiles.tar.gz","DeckList.json"): dl(n)
+for n in("AllPrintings.json.gz","AllPricesToday.json.gz","AllDeckFiles.tar.gz","DeckList.json","Keywords.json"): dl(n)
 # Commander Spellbook asks for its bulk file instead of paging through the API
 if not os.path.exists(f"{C}/combos.json"):
     dl("variants.json.gz","https://json.commanderspellbook.com/")

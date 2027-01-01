@@ -3,6 +3,8 @@
 Web app for learning Magic cards: every card, set and printing, with combos, official decks and daily prices. Static site, no server, no account. Progress stays on the device.
 
 - `app/` the app (plain HTML, CSS and JavaScript, with a service worker for offline use)
+- `content/` the texts for keywords and slang, one block per word, easy to edit by hand
+- `scripts/words.py` links these texts to cards and adds the official reminder text of all other keywords
 - `scripts/fetch.py` downloads MTGJSON, Commander Spellbook and Scryfall data into `cache/`
 - `scripts/build.py` turns it into small JSON files in `site/data/`
 - `.github/workflows/deploy.yml` runs both daily and publishes to GitHub Pages
