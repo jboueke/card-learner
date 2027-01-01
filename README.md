@@ -4,6 +4,7 @@ Web app for learning Magic cards: every card, set and printing, with combos, off
 
 - `app/` the app (plain HTML, CSS and JavaScript, with a service worker for offline use)
 - `content/` the texts for keywords and slang, one block per word, easy to edit by hand
+- `content/decktypes.json` the Commander deck types: one Scryfall search per type, plus cards to add or leave out. Our own selection, ordered by popularity
 - `scripts/words.py` links these texts to cards and adds the official reminder text of all other keywords
 - `scripts/fetch.py` downloads MTGJSON, Commander Spellbook and Scryfall data into `cache/`
 - `scripts/build.py` turns it into small JSON files in `site/data/`

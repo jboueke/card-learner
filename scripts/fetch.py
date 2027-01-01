@@ -41,3 +41,18 @@ if not os.path.exists(f"{C}/roles.json"):
 if not os.path.exists(f"{C}/lands.json"):
     q=" or ".join("is:"+x for x in("fetchland","shockland","triome","dual","checkland","fastland","surveilland","painland","slowland"))
     store("lands.json",[c["oracle_id"] for c in get("https://api.scryfall.com/cards/search?"+urllib.parse.urlencode({"q":q}))["data"]])
+# deck types: one search each, most played cards first, see content/decktypes.json
+if not os.path.exists(f"{C}/decktypes.json"):
+    R={}
+    def cards(q):
+        r=get("https://api.scryfall.com/cards/search?"+urllib.parse.urlencode({"q":f"({q}) legal:commander -t:basic","order":"edhrec"})); time.sleep(.6)
+        for x in r.get("warnings",[]): print("warning",x,flush=True)
+        return [c for c in r["data"] if "oracle_id" in c]
+    for t in (t for g in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","content","decktypes.json")))["groups"] for t in g["types"]):
+        a=t.get("add",[]); L=cards(t["find"])
+        for i in range(0,len(a),20): L+=cards(" or ".join(f'!"{n}"' for n in a[i:i+20]))
+        no=set(t.get("not",[])); nm=lambda c:{c["name"],c["name"].split(" // ")[0]}; miss=(set(a)|no)-set().union(*map(nm,L))
+        if miss: print("not found for",t["id"],sorted(miss),flush=True)
+        R[t["id"]]=[c["oracle_id"] for c in sorted({c["oracle_id"]:c for c in L if not nm(c)&no}.values(),key=lambda c:c.get("edhrec_rank") or 10**9)]
+        if not R[t["id"]]: print("no cards for",t["id"],flush=True)
+    store("decktypes.json",R)

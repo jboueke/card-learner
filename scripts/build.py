@@ -3,7 +3,7 @@ import json,gzip,tarfile,sys,os,re,shutil,collections,datetime
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import words
 C=sys.argv[1] if len(sys.argv)>1 else "cache"; SITE=sys.argv[2] if len(sys.argv)>2 else "site"
-SHARDS=int(os.environ.get("SHARDS","128")); COMBOS_PER_CARD=6; DECKFILES=16
+SHARDS=int(os.environ.get("SHARDS","128")); COMBOS_PER_CARD=6; DECKFILES=16; TYPE_CARDS=50
 FM=("commander","modern","standard","pauper","pioneer","legacy","vintage")
 ROLES=("ramp","draw","removal","sweeper","counterspell","tutor","protection","recursion","lands")
 KW=("Flying","First strike","Double strike","Deathtouch","Haste","Hexproof","Indestructible","Lifelink","Menace","Reach","Trample","Vigilance","Ward","Flash","Prowess","Cascade","Convoke","Cycling","Flashback","Landfall","Equip","Mill","Scry","Surveil")
@@ -131,6 +131,11 @@ idx={c["k"]:i for i,c in enumerate(cards)}
 WORDS,KC=words.build(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","content"),json.load(open(f"{C}/Keywords.json"))["data"],cards,name2)
 for i,c in enumerate(cards):
     if c["w"]: sh(c["k"])["w"]=c["w"]
+# --- deck types: our rules decide what fits, popularity decides the order
+TT=json.load(open(f"{C}/decktypes.json"));TY=[]
+for g in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","content","decktypes.json")))["groups"]:
+    l=[[t["id"],t["name"],t.get("text",""),sorted(idx[by[o]["k"]] for o in TT.get(t["id"],[]) if o in by and by[o]["r"] and not by[o]["fl"]&1)[:TYPE_CARDS]] for t in g["types"]]
+    TY.append([g["name"],g.get("note",""),[t for t in l if t[3]]])
 # --- write
 ver=DATE.replace("-","")+"-"+datetime.datetime.now(datetime.timezone.utc).strftime("%H%M%S")
 out=f"{SITE}/data/{ver}"; shutil.rmtree(f"{SITE}/data",ignore_errors=True); os.makedirs(out)
@@ -140,8 +145,9 @@ w("cards",{"fields":F,"cards":[[c[f] for f in F] for c in cards]}); w("sets",set
 for y,v in years.items(): w("y"+y,v)
 for i,s in enumerate(shards): w(f"d{i}",s)
 w("words",WORDS); w("kwcards",KC)
+w("decktypes",TY)
 w("decks",[d[:6] for d in DK])
 for i in range(DECKFILES): w(f"l{i}",{d[0]:d[6] for d in DK[i::DECKFILES]})
 json.dump({"v":ver,"date":DATE,"cards":len(cards),"shards":SHARDS,"deckfiles":DECKFILES,"decks":nd,"kw":KW},open(f"{SITE}/data/version.json","w"))
-assert len(cards)>30000 and len(sets)>600 and kept>5000 and nd>500,"data looks incomplete"
+assert len(cards)>30000 and len(sets)>600 and kept>5000 and nd>500 and sum(len(g[2]) for g in TY)>20,"data looks incomplete"
 print(ver,"cards",len(cards),"regular",sum(not c["fl"]&1 for c in cards),"prints",sum(len(x["p"]) for s in shards for x in s.values()),"words",len(WORDS["k"]),len(WORDS["s"]),"combos",kept,"decks",nd,"sets",len(sets),"gc",sum(bool(c["gc"]) for c in cards))
